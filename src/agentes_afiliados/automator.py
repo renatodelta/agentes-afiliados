@@ -15,6 +15,7 @@ from .llm_client import LLMClient
 from .pipeline import run_pipeline
 from .shopee_api import ShopeeAffiliateClient
 from .shopee_discovery import enfileirar_melhor_oferta_shopee
+from .shopee_feed import importar_feed_shopee_para_fila
 
 
 @dataclass(frozen=True)
@@ -80,6 +81,21 @@ def main() -> None:
     p_imp_csv.add_argument("--arquivo", type=Path, required=True, help="Caminho do CSV.")
     p_imp_csv.add_argument("--mock", action="store_true")
 
+    p_feed = sub.add_parser(
+        "importar-feed-shopee",
+        help="Filtra o CSV gigante do Feed Shopee em streaming e enfileira os top N.",
+    )
+    p_feed.add_argument("--arquivo", type=Path, required=True, help="Caminho do CSV do Feed Shopee.")
+    p_feed.add_argument(
+        "--nichos",
+        type=Path,
+        default=Path("data/nichos/casa_inteligente.txt"),
+        help="Arquivo com termos de busca do nicho.",
+    )
+    p_feed.add_argument("--top", type=int, default=5, help="Quantidade de produtos para enfileirar.")
+    p_feed.add_argument("--nicho", default="Casa Inteligente e Automação")
+    p_feed.add_argument("--mock", action="store_true")
+
     p_fila = sub.add_parser("rodar-fila", help="Processa JSONs em data/fila/.")
     p_fila.add_argument("--mock", action="store_true")
     p_fila.add_argument("--limite", type=int, default=None, help="Máximo de itens por execução.")
@@ -120,6 +136,21 @@ def main() -> None:
         llm = LLMClient(cfg, mock=args.mock)
         gerados = importar_csv_para_fila(args.arquivo, llm=llm, settings=cfg)
         print(f"{len(gerados)} produto(s) importado(s) para {cfg.queue_dir}")
+
+    elif args.comando == "importar-feed-shopee":
+        termos = args.nichos.read_text(encoding="utf-8").splitlines()
+        llm = LLMClient(cfg, mock=args.mock)
+        gerados = importar_feed_shopee_para_fila(
+            feed_csv=args.arquivo,
+            termos=termos,
+            settings=cfg,
+            llm=llm,
+            top_n=args.top,
+            nicho=args.nicho,
+        )
+        print(f"{len(gerados)} produto(s) do Feed Shopee enfileirado(s) em {cfg.queue_dir}:")
+        for arq in gerados:
+            print(f" - {arq}")
 
     elif args.comando == "rodar-fila":
         resumo = processar_fila(mock=args.mock, settings=cfg, limite=args.limite)

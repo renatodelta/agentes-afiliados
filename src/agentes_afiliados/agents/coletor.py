@@ -17,8 +17,10 @@ def build_affiliate_url(url_base: str, plataforma: Plataforma, settings: Setting
     if plataforma == "amazon":
         params["tag"] = settings.amazon_affiliate_tag
     elif plataforma == "shopee":
-        # Links encurtados oficiais da Shopee já carregam o rastreamento no redirect
-        if parsed.netloc.lower() in {"s.shopee.com.br", "shope.ee"}:
+        host = parsed.netloc.lower()
+        # Links encurtados pessoais (s.shopee.com.br) já carregam o rastreamento no redirect;
+        # já templates an_redir precisam dos parâmetros de afiliado anexados.
+        if host == "s.shopee.com.br" or (host == "shope.ee" and "an_redir" not in parsed.path.lower()):
             return url_base
         for k, v in parse_qsl(settings.shopee_affiliate_params):
             params[k] = v

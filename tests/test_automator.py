@@ -5,12 +5,14 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
+from agentes_afiliados.agents.coletor import build_affiliate_url
 from agentes_afiliados.agents.importador import importar_csv_para_fila
 from agentes_afiliados.automator import processar_fila
 from agentes_afiliados.config import Settings
 from agentes_afiliados.llm_client import LLMClient
 from agentes_afiliados.shopee_api import ShopeeAffiliateClient, ShopeeOferta
 from agentes_afiliados.shopee_discovery import calcular_score_atratividade, ranquear_ofertas
+from agentes_afiliados.shopee_feed import filtrar_feed_shopee
 
 
 def test_shopee_signature_format() -> None:
@@ -98,3 +100,22 @@ def test_ranquear_ofertas_shopee_prioriza_demanda_e_comissao() -> None:
     ranqueadas = ranquear_ofertas(ofertas, slugs_existentes={"fechadura-digital-sem-neutro"})
     assert len(ranqueadas) == 1
     assert ranqueadas[0].oferta.item_id == "1"
+
+
+def test_filtrar_feed_shopee_e_an_redir_url(tmp_path: Path) -> None:
+    feed = tmp_path / "feed.csv"
+    feed.write_text(
+        "shop_rating,itemid,sale_price,item_rating,global_category3,discount_percentage,description,title,like,shop_name,product_link,product_short link\n"
+        '4.90,111,120,4.65,Smart Home,20,"Interruptor Wi-Fi 2.4GHz","Interruptor Inteligente Wi-Fi 3 Teclas Tuya",150,"Loja Smart","https://shopee.com.br/p/111","https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fp%2F111"\n'
+        '4.90,222,50,4.90,Tools,10,"Chave de fenda","Chave de Fenda Simples",200,"Loja Ferramentas","https://shopee.com.br/p/222","https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fp%2F222"\n',
+        encoding="utf-8-sig",
+    )
+
+    itens = filtrar_feed_shopee(feed, termos=["interruptor inteligente wifi"], top_n=5)
+    assert len(itens) == 1
+    assert itens[0].itemid == "111"
+
+    cfg = Settings(shopee_affiliate_params="affiliate_id=18347360325&sub_id=blog")
+    url_final = build_affiliate_url(itens[0].url, "shopee", cfg)
+    assert "affiliate_id=18347360325" in url_final
+    assert "sub_id=blog" in url_final

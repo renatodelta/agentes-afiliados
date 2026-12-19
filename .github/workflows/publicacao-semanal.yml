@@ -35,7 +35,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           AMAZON_AFFILIATE_TAG: ${{ secrets.AMAZON_AFFILIATE_TAG || 'calculadora02-20' }}
-          SHOPEE_AFFILIATE_PARAMS: ${{ secrets.SHOPEE_AFFILIATE_PARAMS || 'utm_source=an_18347360325&utm_medium=affiliates' }}
+          SHOPEE_AFFILIATE_PARAMS: ${{ secrets.SHOPEE_AFFILIATE_PARAMS || 'affiliate_id=18347360325&sub_id=blog&utm_source=an_18347360325&utm_medium=affiliates' }}
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
           SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
         run: python -m agentes_afiliados.automator shopee-ciclo --limite 1
