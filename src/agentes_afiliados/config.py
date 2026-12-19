@@ -23,10 +23,14 @@ class Settings:
     )
     shopee_app_id: str = os.getenv("SHOPEE_APP_ID", "")
     shopee_app_secret: str = os.getenv("SHOPEE_APP_SECRET", "")
+    instagram_user_id: str = os.getenv("INSTAGRAM_USER_ID", "")
+    instagram_access_token: str = os.getenv("INSTAGRAM_ACCESS_TOKEN", "")
+    site_base_url: str = os.getenv("SITE_BASE_URL", "https://agentes-afiliados.pages.dev")
     output_dir: Path = BASE_DIR / "output"
     queue_dir: Path = BASE_DIR / "data" / "fila"
     processed_dir: Path = BASE_DIR / "data" / "processados"
     blog_export_dir: Path = BASE_DIR / "output" / "blog"
+    social_assets_dir: Path = BASE_DIR / "blog" / "public" / "social"
 
 
 def get_settings() -> Settings:
@@ -40,8 +44,12 @@ def get_settings() -> Settings:
         ),
         shopee_app_id=os.getenv("SHOPEE_APP_ID", ""),
         shopee_app_secret=os.getenv("SHOPEE_APP_SECRET", ""),
+        instagram_user_id=os.getenv("INSTAGRAM_USER_ID", ""),
+        instagram_access_token=os.getenv("INSTAGRAM_ACCESS_TOKEN", ""),
+        site_base_url=os.getenv("SITE_BASE_URL", "https://agentes-afiliados.pages.dev"),
         output_dir=BASE_DIR / "output",
         queue_dir=BASE_DIR / "data" / "fila",
         processed_dir=BASE_DIR / "data" / "processados",
         blog_export_dir=BASE_DIR / "output" / "blog",
+        social_assets_dir=BASE_DIR / "blog" / "public" / "social",
     )

@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 
 from .config import Settings
+from .instagram_cards import gerar_cards_instagram, parse_instagram_markdown
 
 
 def _extrair_titulo(artigo_md: str, fallback: str) -> str:
@@ -64,8 +65,15 @@ def exportar_para_blog(
 
     instagram_src = pipeline_out_dir / "03_instagram.md"
     if instagram_src.exists():
-        (destino / f"{slug}_instagram.md").write_text(
-            instagram_src.read_text(encoding="utf-8"), encoding="utf-8"
-        )
+        ig_text = instagram_src.read_text(encoding="utf-8")
+        (destino / f"{slug}_instagram.md").write_text(ig_text, encoding="utf-8")
+        ig_data = parse_instagram_markdown(ig_text)
+        if ig_data.slides:
+            gerar_cards_instagram(
+                slides=ig_data.slides,
+                slug=slug,
+                output_root=settings.social_assets_dir,
+                nicho=nicho,
+            )
 
     return artigo_destino, roteiro_destino

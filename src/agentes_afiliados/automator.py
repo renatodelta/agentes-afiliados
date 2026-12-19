@@ -11,6 +11,8 @@ from pathlib import Path
 from .agents.importador import importar_csv_para_fila, importar_texto_para_lote
 from .config import Settings, get_settings
 from .exporter import exportar_para_blog
+from .instagram_cards import gerar_cards_instagram, parse_instagram_markdown
+from .instagram_publisher import InstagramPublisher
 from .llm_client import LLMClient
 from .pipeline import run_pipeline
 from .shopee_api import ShopeeAffiliateClient
@@ -117,6 +119,21 @@ def main() -> None:
     p_shopee.add_argument("--termo", required=True, help="Palavra-chave de busca.")
     p_shopee.add_argument("--limite", type=int, default=5)
 
+    p_cards = sub.add_parser(
+        "gerar-cards-instagram",
+        help="Gera imagens PNG 1080x1350 a partir de um *_instagram.md.",
+    )
+    p_cards.add_argument("--arquivo", type=Path, required=True, help="Caminho do *_instagram.md.")
+    p_cards.add_argument("--slug", default="", help="Slug do produto (opcional).")
+    p_cards.add_argument("--nicho", default="Casa Inteligente")
+
+    p_pub_ig = sub.add_parser(
+        "publicar-instagram",
+        help="Publica carrossel no Instagram via Meta Graph API usando URLs do site.",
+    )
+    p_pub_ig.add_argument("--arquivo", type=Path, required=True, help="Caminho do *_instagram.md.")
+    p_pub_ig.add_argument("--slug", default="", help="Slug do produto (opcional).")
+
     args = parser.parse_args()
     cfg = get_settings()
 
@@ -193,6 +210,39 @@ def main() -> None:
                 f"Vendas {item.vendas} | Comissão {item.comissao_pct:.1f}% | "
                 f"Link afiliado: {item.url_afiliado}"
             )
+
+    elif args.comando == "gerar-cards-instagram":
+        ig_data = parse_instagram_markdown(args.arquivo.read_text(encoding="utf-8"))
+        slug = args.slug or args.arquivo.stem.replace("_instagram", "")
+        arquivos = gerar_cards_instagram(
+            slides=ig_data.slides,
+            slug=slug,
+            output_root=cfg.social_assets_dir,
+            nicho=args.nicho,
+        )
+        print(f"{len(arquivos)} card(s) gerado(s) em {cfg.social_assets_dir / slug}:")
+        for arq in arquivos:
+            print(f" - {arq}")
+
+    elif args.comando == "publicar-instagram":
+        publisher = InstagramPublisher(cfg)
+        if not publisher.is_configured:
+            print("Instagram Graph API não configurada (defina INSTAGRAM_USER_ID e INSTAGRAM_ACCESS_TOKEN).")
+            return
+        ig_data = parse_instagram_markdown(args.arquivo.read_text(encoding="utf-8"))
+        slug = args.slug or args.arquivo.stem.replace("_instagram", "")
+        pasta = cfg.social_assets_dir / slug
+        imagens = sorted(pasta.glob("slide_*.png"), key=lambda p: int(p.stem.split("_")[1]))
+        if len(imagens) < 2:
+            imagens = gerar_cards_instagram(
+                slides=ig_data.slides,
+                slug=slug,
+                output_root=cfg.social_assets_dir,
+            )
+        base = cfg.site_base_url.rstrip("/")
+        urls = [f"{base}/social/{slug}/{img.name}" for img in imagens]
+        res = publisher.publicar_carrossel(image_urls=urls, legenda=ig_data.legenda)
+        print(f"Publicado no Instagram! media_id={res.media_id} ({res.total_slides} slides)")
 
 
 if __name__ == "__main__":
