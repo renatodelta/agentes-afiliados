@@ -9,7 +9,8 @@ from agentes_afiliados.agents.importador import importar_csv_para_fila
 from agentes_afiliados.automator import processar_fila
 from agentes_afiliados.config import Settings
 from agentes_afiliados.llm_client import LLMClient
-from agentes_afiliados.shopee_api import ShopeeAffiliateClient
+from agentes_afiliados.shopee_api import ShopeeAffiliateClient, ShopeeOferta
+from agentes_afiliados.shopee_discovery import calcular_score_atratividade, ranquear_ofertas
 
 
 def test_shopee_signature_format() -> None:
@@ -57,3 +58,43 @@ def test_importar_csv_e_processar_fila_mock(tmp_path: Path) -> None:
     assert "tag=calculadora02-20" in blog_md
     assert not list(cfg.queue_dir.glob("*.json"))
     assert len(list(cfg.processed_dir.glob("*.json"))) == 1
+    assert (cfg.blog_export_dir / f"{resumo.arquivos_blog[0].stem}_instagram.md").exists()
+
+
+def test_ranquear_ofertas_shopee_prioriza_demanda_e_comissao() -> None:
+    ofertas = [
+        ShopeeOferta(
+            item_id="1",
+            nome="Interruptor Wi-Fi Popular",
+            marca="Ekaza",
+            avaliacao_media=4.6,
+            vendas=1200,
+            comissao_pct=8.0,
+            url_produto="https://shopee.com.br/a",
+            url_afiliado="https://s.shopee.com.br/aaa",
+        ),
+        ShopeeOferta(
+            item_id="2",
+            nome="Produto Nota Baixa",
+            marca="X",
+            avaliacao_media=3.2,
+            vendas=5000,
+            comissao_pct=15.0,
+            url_produto="https://shopee.com.br/b",
+            url_afiliado="https://s.shopee.com.br/bbb",
+        ),
+        ShopeeOferta(
+            item_id="3",
+            nome="Fechadura Digital Sem Neutro",
+            marca="Zemismart",
+            avaliacao_media=4.7,
+            vendas=300,
+            comissao_pct=5.0,
+            url_produto="https://shopee.com.br/c",
+            url_afiliado="https://s.shopee.com.br/ccc",
+        ),
+    ]
+    assert calcular_score_atratividade(ofertas[1]) == 0.0
+    ranqueadas = ranquear_ofertas(ofertas, slugs_existentes={"fechadura-digital-sem-neutro"})
+    assert len(ranqueadas) == 1
+    assert ranqueadas[0].oferta.item_id == "1"

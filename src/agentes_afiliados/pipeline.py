@@ -61,6 +61,21 @@ def run_pipeline(
         ),
         encoding="utf-8",
     )
+    if conteudo.post_instagram is not None:
+        slides_md = "\n".join(
+            f"### Slide {i}\n{texto}\n"
+            for i, texto in enumerate(conteudo.post_instagram.slides, start=1)
+        )
+        hashtags = " ".join(conteudo.post_instagram.hashtags)
+        (out_dir / "03_instagram.md").write_text(
+            (
+                f"# Post Instagram — {conteudo.titulo_seo}\n\n"
+                f"## Carrossel\n\n{slides_md}\n"
+                f"## Legenda\n\n{conteudo.post_instagram.legenda}\n\n"
+                f"{hashtags}\n"
+            ),
+            encoding="utf-8",
+        )
     (out_dir / "04_revisao.json").write_text(
         revisao.model_dump_json(indent=2), encoding="utf-8"
     )

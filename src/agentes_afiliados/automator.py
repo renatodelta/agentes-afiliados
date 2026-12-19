@@ -14,6 +14,7 @@ from .exporter import exportar_para_blog
 from .llm_client import LLMClient
 from .pipeline import run_pipeline
 from .shopee_api import ShopeeAffiliateClient
+from .shopee_discovery import enfileirar_melhor_oferta_shopee
 
 
 @dataclass(frozen=True)
@@ -29,8 +30,9 @@ class ResumoFila:
 def processar_fila(
     mock: bool = False,
     settings: Settings | None = None,
+    limite: int | None = None,
 ) -> ResumoFila:
-    """Processa todos os JSONs em `data/fila/`, exporta aprovados e move processados."""
+    """Processa JSONs em `data/fila/` (até `limite`), exporta aprovados e move processados."""
     cfg = settings or get_settings()
     cfg.queue_dir.mkdir(parents=True, exist_ok=True)
     cfg.processed_dir.mkdir(parents=True, exist_ok=True)
@@ -38,6 +40,8 @@ def processar_fila(
     rejeitados_dir.mkdir(parents=True, exist_ok=True)
 
     arquivos = sorted(cfg.queue_dir.glob("*.json"))
+    if limite is not None and limite > 0:
+        arquivos = arquivos[:limite]
     aprovados = 0
     reprovados = 0
     arquivos_blog: list[Path] = []
@@ -76,8 +80,22 @@ def main() -> None:
     p_imp_csv.add_argument("--arquivo", type=Path, required=True, help="Caminho do CSV.")
     p_imp_csv.add_argument("--mock", action="store_true")
 
-    p_fila = sub.add_parser("rodar-fila", help="Processa todos os JSONs em data/fila/.")
+    p_fila = sub.add_parser("rodar-fila", help="Processa JSONs em data/fila/.")
     p_fila.add_argument("--mock", action="store_true")
+    p_fila.add_argument("--limite", type=int, default=None, help="Máximo de itens por execução.")
+
+    p_ciclo = sub.add_parser(
+        "shopee-ciclo",
+        help="Ciclo agendado: usa fila existente ou busca melhor oferta Shopee e publica 1 item.",
+    )
+    p_ciclo.add_argument(
+        "--nichos",
+        type=Path,
+        default=Path("data/nichos/casa_inteligente.txt"),
+        help="Arquivo de termos de busca na Shopee.",
+    )
+    p_ciclo.add_argument("--limite", type=int, default=1)
+    p_ciclo.add_argument("--mock", action="store_true")
 
     p_shopee = sub.add_parser("shopee-buscar", help="Busca produtos na Shopee Affiliate Open API.")
     p_shopee.add_argument("--termo", required=True, help="Palavra-chave de busca.")
@@ -104,13 +122,36 @@ def main() -> None:
         print(f"{len(gerados)} produto(s) importado(s) para {cfg.queue_dir}")
 
     elif args.comando == "rodar-fila":
-        resumo = processar_fila(mock=args.mock, settings=cfg)
+        resumo = processar_fila(mock=args.mock, settings=cfg, limite=args.limite)
         print(
             f"Fila concluída: {resumo.total} total | "
             f"{resumo.aprovados} aprovado(s) | {resumo.reprovados} reprovado(s)."
         )
         for path in resumo.arquivos_blog:
             print(f" - Exportado para blog: {path}")
+
+    elif args.comando == "shopee-ciclo":
+        cfg.queue_dir.mkdir(parents=True, exist_ok=True)
+        if not list(cfg.queue_dir.glob("*.json")):
+            client = ShopeeAffiliateClient(cfg)
+            if client.is_configured and args.nichos.exists():
+                termos = args.nichos.read_text(encoding="utf-8").splitlines()
+                llm = LLMClient(cfg, mock=args.mock)
+                enfileirado = enfileirar_melhor_oferta_shopee(termos, settings=cfg, llm=llm)
+                if enfileirado:
+                    print(f"Oferta Shopee enfileirada automaticamente: {enfileirado}")
+            else:
+                print(
+                    "Fila vazia e Shopee Open API não configurada; nada a processar nesta execução."
+                )
+
+        resumo = processar_fila(mock=args.mock, settings=cfg, limite=args.limite)
+        print(
+            f"Ciclo concluído: {resumo.total} processado(s) | "
+            f"{resumo.aprovados} aprovado(s) | {resumo.reprovados} reprovado(s)."
+        )
+        for path in resumo.arquivos_blog:
+            print(f" - Publicado em output/blog: {path}")
 
     elif args.comando == "shopee-buscar":
         client = ShopeeAffiliateClient(cfg)

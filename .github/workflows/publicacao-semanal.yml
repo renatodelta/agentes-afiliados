@@ -1,0 +1,53 @@
+name: Publicacao Automatica Shopee (5x/semana)
+
+on:
+  schedule:
+    # Segunda a sexta às 08:00 (BRT) = 11:00 UTC (5 publicações por semana)
+    - cron: "0 11 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  gerar-e-publicar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Executar testes antes da publicação
+        run: pytest
+
+      - name: Rodar ciclo diário Shopee (máximo 1 publicação por dia)
+        env:
+          PYTHONPATH: src
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          AMAZON_AFFILIATE_TAG: ${{ secrets.AMAZON_AFFILIATE_TAG || 'calculadora02-20' }}
+          SHOPEE_AFFILIATE_PARAMS: ${{ secrets.SHOPEE_AFFILIATE_PARAMS || 'utm_source=an_18347360325&utm_medium=affiliates' }}
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+        run: python -m agentes_afiliados.automator shopee-ciclo --limite 1
+
+      - name: Commit e push dos conteúdos gerados (dispara deploy na Cloudflare)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/fila/ data/processados/ data/rejeitados/ output/blog/ 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(auto): publica guia diario Shopee"
+            git push
+          else
+            echo "Nenhum novo conteúdo gerado nesta execução."
+          fi

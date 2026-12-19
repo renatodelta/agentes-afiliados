@@ -5,16 +5,25 @@ from __future__ import annotations
 import json
 
 from ..llm_client import LLMClient
-from ..schemas import ConteudoGerado, DossieAnalise, EntradaNormalizada, RoteiroCurto
+from ..schemas import (
+    ConteudoGerado,
+    DossieAnalise,
+    EntradaNormalizada,
+    PostInstagram,
+    RoteiroCurto,
+)
 
-SYSTEM_PROMPT = """Você é um redator técnico focado em SEO de intenção de compra (guia anti-arrependimento).
+SYSTEM_PROMPT = """Você é um especialista prático que ajuda compradores reais a não errarem na compra (conteúdo na veia, direto ao ponto).
 Regras obrigatórias:
-1. Tom direto, prático e honesto — zero clichês de IA ("no mundo atual", "revolucionário", "vale cada centavo").
-2. NUNCA coloque preços estáticos (ex.: "R$ 199,00") no texto. Use faixas relativas ou diga "confira o preço atualizado".
-3. Sempre inclua os links de afiliado exatamente com as tags HTML:
+1. Tom direto, prático e honesto — zero enrolação e zero clichês de IA ("no mundo atual", "revolucionário", "vale cada centavo").
+2. Responda às dúvidas reais de quem está prestes a comprar (compatibilidade, medidas, instalação, consumo, limitações reais).
+3. NUNCA coloque preços estáticos (ex.: "R$ 199,00") no texto. Use faixas relativas ou diga "confira o preço atualizado".
+4. Sempre inclua os links de afiliado exatamente com as tags HTML:
    <a href="URL" target="_blank" rel="sponsored noopener noreferrer">TEXTO</a>
-4. Estruture o artigo com: Veredito Rápido, Tabela de Dores Reais, Para Quem Serve / Não Serve, Alternativa Recomendada (Produto B) e FAQ baseado em dúvidas reais.
-5. Gere também um roteiro curto (30-45s) para Reels/TikTok/Shorts com o mesmo dossiê."""
+5. Estruture o artigo com: Veredito Rápido, Tabela de Dores Reais, Para Quem Serve / Não Serve, Alternativa Recomendada (Produto B) e FAQ respondendo às dúvidas reais sem rodeios.
+6. Gere também:
+   - `roteiro_curto` (30-45s) para Reels/TikTok/Shorts;
+   - `post_instagram` com 5 a 7 slides curtos de carrossel + legenda útil que gera salvamentos e cliques no link."""
 
 
 def _mock_conteudo(entrada: EntradaNormalizada, dossie: DossieAnalise) -> ConteudoGerado:
@@ -86,6 +95,23 @@ def _mock_conteudo(entrada: EntradaNormalizada, dossie: DossieAnalise) -> Conteu
             dor_principal=dossie.queixas_agrupadas[0].resumo_objetivo,
             explicacao_rapida=dossie.queixas_agrupadas[0].como_evitar_ou_resolver,
             chamada_acao="Deixei o guia completo com a alternativa compatível no link da bio.",
+        ),
+        post_instagram=PostInstagram(
+            slides=[
+                f"Vai comprar {prod_a.nome}? Leia isso antes.",
+                f"Principal ponto de atenção: {dossie.queixas_agrupadas[0].resumo_objetivo}",
+                f"Como evitar dor de cabeça: {dossie.queixas_agrupadas[0].como_evitar_ou_resolver}",
+                f"Para quem serve: {dossie.para_quem_serve[0] if dossie.para_quem_serve else 'Uso compatível com o manual'}",
+                f"Evite se: {dossie.para_quem_nao_serve[0] if dossie.para_quem_nao_serve else 'Não atender aos requisitos'}",
+                "Link seguro e comparativo completo na bio.",
+            ],
+            legenda=(
+                f"Antes de fechar o carrinho no {prod_a.nome}, confira o que quem já comprou relatou "
+                f"nas avaliações de 1 a 4 estrelas.\n\n"
+                f"Resumo direto: {dossie.veredito_geral}\n\n"
+                "Salve este post para consultar depois e confira o guia completo + link seguro na bio."
+            ),
+            hashtags=["#casainteligente", "#reviewreal", "#comprasinteligentes", "#shopee"],
         ),
     )
 

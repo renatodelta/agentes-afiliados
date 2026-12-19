@@ -62,4 +62,10 @@ def exportar_para_blog(
     artigo_destino.write_text(frontmatter + artigo_md, encoding="utf-8")
     roteiro_destino.write_text(roteiro_md, encoding="utf-8")
 
+    instagram_src = pipeline_out_dir / "03_instagram.md"
+    if instagram_src.exists():
+        (destino / f"{slug}_instagram.md").write_text(
+            instagram_src.read_text(encoding="utf-8"), encoding="utf-8"
+        )
+
     return artigo_destino, roteiro_destino

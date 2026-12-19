@@ -91,6 +91,16 @@ class RoteiroCurto(BaseModel):
     chamada_acao: str
 
 
+class PostInstagram(BaseModel):
+    """Carrossel e legenda prontos para publicação no Instagram."""
+
+    slides: list[str] = Field(
+        description="5 a 7 textos curtos e diretos, um por slide do carrossel."
+    )
+    legenda: str
+    hashtags: list[str] = Field(default_factory=list)
+
+
 class ConteudoGerado(BaseModel):
     """Saída do Agente 03 (Redator)."""
 
@@ -98,6 +108,7 @@ class ConteudoGerado(BaseModel):
     meta_description: str
     artigo_markdown: str
     roteiro_curto: RoteiroCurto
+    post_instagram: PostInstagram | None = None
 
 
 class RelatorioRevisao(BaseModel):
