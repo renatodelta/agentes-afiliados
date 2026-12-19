@@ -1,0 +1,65 @@
+{
+  "slug": "interruptor-smart-wifi-tuya-vs-zigbee",
+  "nicho": "Casa Inteligente e Automação",
+  "palavra_chave_seo": "interruptor inteligente precisa de fio neutro",
+  "produto_principal": {
+    "id": "AMZ-INT-WIFI-3T",
+    "nome": "Interruptor Inteligente Wi-Fi Touch 3 Teclas (Padrão Tuya)",
+    "marca": "Ekaza / Zemismart",
+    "categoria": "Casa Inteligente",
+    "plataforma_principal": "amazon",
+    "url_base": "https://www.amazon.com.br/dp/EXEMPLO123",
+    "especificacoes_chave": [
+      "Wi-Fi 2.4 GHz",
+      "Compatível com Alexa e Google Assistente",
+      "Requer fio neutro (ou capacitor em versões específicas)",
+      "Caixa 4x2 padrão brasileiro"
+    ],
+    "avaliacoes": [
+      {
+        "estrelas": 1,
+        "titulo": "Não funcionou na minha casa antiga",
+        "resumo_dor": "Comprador não tinha fio neutro na caixa da parede e não conseguiu instalar.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 2,
+        "titulo": "Muito apertado para caixa 4x2",
+        "resumo_dor": "Módulo traseiro fundo dificultou encaixar os fios em caixa rasa.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 3,
+        "titulo": "Cai do Wi-Fi quando falta luz",
+        "resumo_dor": "Perde pareamento ocasionalmente após queda de energia em rede 2.4/5 GHz unificada.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 4,
+        "titulo": "Bom, mas lâmpada LED piscou sem capacitor",
+        "resumo_dor": "Lâmpada LED de baixa potência ficou piscando desligada até instalar o capacitor.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 5,
+        "titulo": "Excelente com Alexa",
+        "resumo_dor": "Funcionou perfeitamente em casa nova com fio neutro e rede 2.4 GHz dedicada.",
+        "compra_verificada": true
+      }
+    ]
+  },
+  "alternativa_recomendada": {
+    "id": "SHP-INT-ZIGBEE-3T",
+    "nome": "Interruptor Inteligente Zigbee 3.0 Sem Neutro",
+    "marca": "Zemismart / Moes",
+    "categoria": "Casa Inteligente",
+    "plataforma_principal": "shopee",
+    "url_base": "https://shopee.com.br/produto-exemplo-zigbee",
+    "especificacoes_chave": [
+      "Protocolo Zigbee 3.0 (requer Hub Zigbee)",
+      "Versão sem necessidade de fio neutro",
+      "Não congestiona o roteador Wi-Fi"
+    ],
+    "avaliacoes": []
+  }
+}

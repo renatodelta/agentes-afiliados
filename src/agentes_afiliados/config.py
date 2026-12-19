@@ -1,0 +1,37 @@
+"""Configurações centrais carregadas via variáveis de ambiente."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+load_dotenv(BASE_DIR / ".env")
+
+
+@dataclass(frozen=True)
+class Settings:
+    """Configurações de execução do pipeline e regras de afiliados."""
+
+    gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
+    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    amazon_affiliate_tag: str = os.getenv("AMAZON_AFFILIATE_TAG", "seu-id-20")
+    shopee_affiliate_params: str = os.getenv(
+        "SHOPEE_AFFILIATE_PARAMS", "utm_source=blog&utm_medium=afiliado"
+    )
+    output_dir: Path = BASE_DIR / "output"
+
+
+def get_settings() -> Settings:
+    """Retorna uma instância atualizada das configurações."""
+    return Settings(
+        gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
+        gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+        amazon_affiliate_tag=os.getenv("AMAZON_AFFILIATE_TAG", "seu-id-20"),
+        shopee_affiliate_params=os.getenv(
+            "SHOPEE_AFFILIATE_PARAMS", "utm_source=blog&utm_medium=afiliado"
+        ),
+        output_dir=BASE_DIR / "output",
+    )
