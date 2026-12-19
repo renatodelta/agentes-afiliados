@@ -5,6 +5,18 @@ import { marked } from "marked";
 
 const BLOG_CONTENT_DIR = path.resolve(process.cwd(), "..", "output", "blog");
 
+function buildExcerpt(markdown) {
+  const plain = markdown
+    .replace(/^#.*$/gm, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\|.*\|/g, "")
+    .replace(/[*_`>#-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (plain.length <= 155) return plain;
+  return `${plain.slice(0, 152).trim()}...`;
+}
+
 export function getAllPosts() {
   if (!fs.existsSync(BLOG_CONTENT_DIR)) {
     return [];
@@ -29,6 +41,7 @@ export function getAllPosts() {
     const nicho = data.nicho || "Casa Inteligente";
     const keyword = data.keyword || "";
     const html = marked.parse(content);
+    const excerpt = buildExcerpt(content);
 
     return {
       slug,
@@ -36,6 +49,7 @@ export function getAllPosts() {
       date,
       nicho,
       keyword,
+      excerpt,
       html,
     };
   });

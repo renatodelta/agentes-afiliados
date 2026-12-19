@@ -5,30 +5,39 @@ import { getAllPosts } from "../lib/posts.mjs";
 const posts = getAllPosts();
 ---
 
-<BaseLayout title="Guias Anti-Arrependimento | Análises Reais">
-  <h1>Guias de Compra Sem Arrependimento</h1>
-  <p class="meta">
-    Foco nos problemas reais, compatibilidade e alternativas seguras antes de fechar o carrinho.
-  </p>
+<BaseLayout title="Guias Anti-Arrependimento | Análises Reais Shopee">
+  <section class="hero">
+    <span class="hero-kicker">Compra Consciente · Casa Inteligente</span>
+    <h1>Descubra os pontos críticos antes de fechar o carrinho</h1>
+    <p>
+      Analisamos dúvidas reais de instalação, compatibilidade elétrica e limitações
+      de uso para você escolher o produto certo na Shopee sem dor de cabeça.
+    </p>
+  </section>
+
+  <h2 class="section-heading">Últimos guias publicados ({posts.length})</h2>
 
   {
     posts.length === 0 ? (
       <div class="card">
         <h2>Primeiros guias em processamento</h2>
-        <p class="meta">
+        <p class="card-excerpt">
           Assim que o pipeline publicar o primeiro artigo em{" "}
           <code>output/blog/</code>, ele aparecerá automaticamente aqui.
         </p>
       </div>
     ) : (
-      <div class="card-list">
+      <div class="card-grid">
         {posts.map((post) => (
           <a href={`/guias/${post.slug}`} class="card">
-            <span class="badge">{post.nicho}</span>
-            <h2>{post.title}</h2>
-            <div class="meta">
-              {post.date && <span>Publicado em {post.date}</span>}
-              {post.keyword && <span> · Foco: {post.keyword}</span>}
+            <div>
+              <span class="badge">{post.nicho}</span>
+              <h2>{post.title}</h2>
+              <p class="card-excerpt">{post.excerpt}</p>
+            </div>
+            <div class="card-footer">
+              <span>{post.date || "Recente"}</span>
+              <span class="card-cta">Ler análise →</span>
             </div>
           </a>
         ))}

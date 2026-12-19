@@ -198,6 +198,7 @@ def importar_feed_shopee_para_fila(
                 update={
                     "slug": item.slug,
                     "nicho": nicho,
+                    "alternativa_recomendada": None,
                     "produto_principal": lote.produto_principal.model_copy(
                         update={
                             "id": f"SHP-{item.itemid}",

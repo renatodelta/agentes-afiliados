@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title,
-  description = "Guias práticos e análises reais anti-arrependimento antes de comprar.",
+  description = "Guias práticos e análises reais anti-arrependimento antes de comprar na Shopee.",
 } = Astro.props;
 ---
 
@@ -22,11 +22,12 @@ const {
   </head>
   <body>
     <header class="site-header">
-      <div class="container">
-        <a href="/" class="brand">Guias Anti-Arrependimento</a>
-        <p class="tagline">
-          Análises diretas baseadas em dúvidas e avaliações reais de compradores.
-        </p>
+      <div class="container header-inner">
+        <a href="/" class="brand-wrap">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-title">Guias Anti-Arrependimento</span>
+        </a>
+        <span class="header-pill">Análises Reais · Shopee</span>
       </div>
     </header>
 
@@ -36,8 +37,8 @@ const {
 
     <footer class="site-footer">
       <div class="container">
-        Transparência: alguns links são de afiliado (Shopee / Amazon). Ao comprar
-        por eles, podemos receber comissão sem custo adicional para você.
+        Transparência: os links para produtos da Shopee são de afiliado. Se você
+        comprar por eles, podemos receber uma comissão sem custo adicional para você.
       </div>
     </footer>
   </body>
