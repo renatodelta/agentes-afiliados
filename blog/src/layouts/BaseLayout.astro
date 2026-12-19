@@ -1,0 +1,44 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Guias práticos e análises reais anti-arrependimento antes de comprar.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a href="/" class="brand">Guias Anti-Arrependimento</a>
+        <p class="tagline">
+          Análises diretas baseadas em dúvidas e avaliações reais de compradores.
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        Transparência: alguns links são de afiliado (Shopee / Amazon). Ao comprar
+        por eles, podemos receber comissão sem custo adicional para você.
+      </div>
+    </footer>
+  </body>
+</html>

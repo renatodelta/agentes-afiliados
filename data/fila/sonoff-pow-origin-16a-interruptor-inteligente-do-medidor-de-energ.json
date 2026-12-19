@@ -1,0 +1,47 @@
+{
+  "slug": "sonoff-pow-origin-16a-interruptor-inteligente-do-medidor-de-energ",
+  "nicho": "Casa Inteligente e Automação",
+  "palavra_chave_seo": "sonoff pow origin 16a vale a pena",
+  "produto_principal": {
+    "id": "SHP-18931079977",
+    "nome": "Sonoff Pow Origin 16A Interruptor Inteligente Do Medidor De Energia WiFi Com Monitor",
+    "marca": "SONOFF",
+    "categoria": "Switches",
+    "plataforma_principal": "shopee",
+    "url_base": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F706153492%2F18931079977",
+    "especificacoes_chave": [
+      "Corrente máxima de 16A",
+      "Chip ESP32",
+      "Monitoramento de energia em tempo real",
+      "Compatível com Alexa e Home Assistant",
+      "Histórico de consumo de 6 meses"
+    ],
+    "avaliacoes": [
+      {
+        "estrelas": 3,
+        "titulo": "Instalação exige atenção",
+        "resumo_dor": "O borne para cabos grossos pode ser um pouco apertado na hora da instalação elétrica na caixa de passagem.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 4,
+        "titulo": "Bom, mas precisa de Wi-Fi forte",
+        "resumo_dor": "Se o sinal do roteador estiver longe do local de instalação, o dispositivo pode apresentar pequenas quedas de conexão.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 2,
+        "titulo": "Aplicativo eWebLink",
+        "resumo_dor": "Algumas funções avançadas de exportação e relatórios detalhados dependem da assinatura paga do ecossistema.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 3,
+        "titulo": "Tamanho físico",
+        "resumo_dor": "O aparelho é um pouco volumoso, o que dificulta o encaixe em caixas de tomada padrão muito cheias de fios.",
+        "compra_verificada": true
+      }
+    ]
+  },
+  "alternativa_recomendada": null
+}

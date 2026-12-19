@@ -1,0 +1,46 @@
+{
+  "slug": "interruptor-sonoff-inteligente-gmart-automao-residencial-wi-fi",
+  "nicho": "Casa Inteligente e Automação",
+  "palavra_chave_seo": "interruptor sonoff inteligente gmart vale a pena",
+  "produto_principal": {
+    "id": "SHP-58202030912",
+    "nome": "Interruptor Sonoff Inteligente GMART Automação Residencial Wi-fi Original",
+    "marca": "GMART",
+    "categoria": "Switches",
+    "plataforma_principal": "shopee",
+    "url_base": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1137412789%2F58202030912",
+    "especificacoes_chave": [
+      "Tensão: 100~240V AC | 50~60Hz",
+      "Corrente Máxima: 10A",
+      "Potência Máxima: 2200W",
+      "Requer Wi-Fi 2.4GHz"
+    ],
+    "avaliacoes": [
+      {
+        "estrelas": 3,
+        "titulo": "Exige fio neutro",
+        "resumo_dor": "O manual deveria deixar mais claro que a instalação exige a presença do fio neutro na caixinha de luz, o que nem sempre tem em casas mais antigas.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 4,
+        "titulo": "Wi-Fi 5GHz não conecta",
+        "resumo_dor": "Tive dificuldade inicial para parear porque o roteador estava no modo automático 5GHz, sendo obrigatório separar a rede para 2.4GHz.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 2,
+        "titulo": "Espaço na caixinha",
+        "resumo_dor": "O módulo é um pouco volumoso e deu trabalho para encaixar na caixinha de embutir padrão 4x2 junto com os fios existentes.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 4,
+        "titulo": "Bom funcionamento com Alexa",
+        "resumo_dor": "Depois de configurado funciona muito bem com comandos de voz, mas o processo de pareamento pelo aplicativo exigiu paciência.",
+        "compra_verificada": true
+      }
+    ]
+  },
+  "alternativa_recomendada": null
+}

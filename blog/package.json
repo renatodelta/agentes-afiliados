@@ -1,0 +1,16 @@
+{
+  "name": "blog-guias-afiliados",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.7.13",
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.12"
+  }
+}

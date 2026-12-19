@@ -1,0 +1,47 @@
+{
+  "slug": "kit-1-ou-5-tomada-inteligente-wi-fi-24-ghz-110v220v-10a-ou-20a",
+  "nicho": "Casa Inteligente e Automação",
+  "palavra_chave_seo": "tomada inteligente neo avant vale a pena",
+  "produto_principal": {
+    "id": "SHP-54371581287",
+    "nome": "Kit 1 ou 5 Tomada Inteligente Wi-fi 2.4 GHz 110v/220v 10A ou 20A Branco Neo Avant",
+    "marca": "Avant",
+    "categoria": "Electric Sockets & Extension Cords",
+    "plataforma_principal": "shopee",
+    "url_base": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1297519240%2F54371581287",
+    "especificacoes_chave": [
+      "Wi-Fi 2.4 GHz",
+      "Bivolt Automático 110v/220v",
+      "Modelos 10A ou 20A",
+      "Compatível com Alexa e Google Assistente",
+      "Aplicativo Neo Smart, Tuya e Smart Life"
+    ],
+    "avaliacoes": [
+      {
+        "estrelas": 3,
+        "titulo": "Não conecta no 5GHz",
+        "resumo_dor": "Dificuldade inicial na configuração por exigir rede Wi-Fi exclusivamente em 2.4 GHz, exigindo separar as frequências do roteador.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 4,
+        "titulo": "Atenção à amperagem",
+        "resumo_dor": "O modelo de 10A não encaixa em pinos mais grossos de 20A de alguns eletrodomésticos, exigindo atenção na hora de escolher a versão correta.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 2,
+        "titulo": "Queda de conexão",
+        "resumo_dor": "Ocasionalmente o dispositivo perde a conexão com o aplicativo se o roteador estiver muito distante ou com muitas barreiras.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 4,
+        "titulo": "Tamanho avantajado",
+        "resumo_dor": "O corpo da tomada é um pouco largo e pode ocupar espaço de tomadas duplas adjacentes na parede.",
+        "compra_verificada": true
+      }
+    ]
+  },
+  "alternativa_recomendada": null
+}

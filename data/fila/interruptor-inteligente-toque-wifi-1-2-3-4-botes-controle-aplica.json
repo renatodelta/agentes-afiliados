@@ -1,0 +1,47 @@
+{
+  "slug": "interruptor-inteligente-toque-wifi-1-2-3-4-botes-controle-aplica",
+  "nicho": "Casa Inteligente e Automação",
+  "palavra_chave_seo": "interruptor inteligente wi-fi precisa de fio neutro",
+  "produto_principal": {
+    "id": "SHP-58256982637",
+    "nome": "Interruptor Inteligente Toque Wifi 1 2 3 4 Botões Controle Aplicativo Alexa Tuya e Google",
+    "marca": "Goreme",
+    "categoria": "Switches",
+    "plataforma_principal": "shopee",
+    "url_base": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F979730489%2F58256982637",
+    "especificacoes_chave": [
+      "Tensão de Entrada: 110-250V",
+      "Conexão Wi-Fi: 2.4GHz",
+      "Compatível com Android e iOS",
+      "Integração com Alexa e Google Assistant",
+      "Disponível em 1, 2, 3 ou 4 botões"
+    ],
+    "avaliacoes": [
+      {
+        "estrelas": 3,
+        "titulo": "Exige fio neutro na instalação",
+        "resumo_dor": "O produto funciona muito bem após instalado, mas exige a presença de fio neutro na caixinha de luz, o que obrigou a chamar um eletricista para puxar a fiação.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 4,
+        "titulo": "Bom, mas só conecta no Wi-Fi 2.4GHz",
+        "resumo_dor": "Tive dificuldade inicial para parear porque meu roteador estava no canal 5GHz. Tive que desativar o 5GHz temporariamente para conseguir configurar o aplicativo.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 2,
+        "titulo": "Manual confuso",
+        "resumo_dor": "O manual que acompanha o produto é muito resumido e não explica claramente como fazer o reset para o modo de pareamento com o aplicativo Tuya.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 3,
+        "titulo": "Profundidade da caixinha",
+        "resumo_dor": "O módulo traseiro é um pouco avantajado. Se a caixinha de luz na parede for muito rasa ou antiga, fica difícil acomodar todos os fios junto com o interruptor.",
+        "compra_verificada": true
+      }
+    ]
+  },
+  "alternativa_recomendada": null
+}

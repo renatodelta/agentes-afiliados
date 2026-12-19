@@ -7,3 +7,6 @@ output/*
 .pytest_cache/
 *Shopee Oficial BR*.csv
 data/feeds/
+blog/node_modules/
+blog/dist/
+blog/.astro/

@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getAllPosts } from "../lib/posts.mjs";
+
+const posts = getAllPosts();
+---
+
+<BaseLayout title="Guias Anti-Arrependimento | Análises Reais">
+  <h1>Guias de Compra Sem Arrependimento</h1>
+  <p class="meta">
+    Foco nos problemas reais, compatibilidade e alternativas seguras antes de fechar o carrinho.
+  </p>
+
+  {
+    posts.length === 0 ? (
+      <div class="card">
+        <h2>Primeiros guias em processamento</h2>
+        <p class="meta">
+          Assim que o pipeline publicar o primeiro artigo em{" "}
+          <code>output/blog/</code>, ele aparecerá automaticamente aqui.
+        </p>
+      </div>
+    ) : (
+      <div class="card-list">
+        {posts.map((post) => (
+          <a href={`/guias/${post.slug}`} class="card">
+            <span class="badge">{post.nicho}</span>
+            <h2>{post.title}</h2>
+            <div class="meta">
+              {post.date && <span>Publicado em {post.date}</span>}
+              {post.keyword && <span> · Foco: {post.keyword}</span>}
+            </div>
+          </a>
+        ))}
+      </div>
+    )
+  }
+</BaseLayout>

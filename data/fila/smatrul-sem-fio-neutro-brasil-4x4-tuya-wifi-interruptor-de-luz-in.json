@@ -1,0 +1,48 @@
+{
+  "slug": "smatrul-sem-fio-neutro-brasil-4x4-tuya-wifi-interruptor-de-luz-in",
+  "nicho": "Casa Inteligente e Automação",
+  "palavra_chave_seo": "interruptor inteligente smatrul 4x4 vale a pena",
+  "produto_principal": {
+    "id": "SHP-23316808233",
+    "nome": "SMATRUL Sem Fio Neutro Brasil 4x4 Tuya WiFi Interruptor De Luz Inteligente 6 Gangues Parede 110-240V",
+    "marca": "SMATRUL",
+    "categoria": "Switches",
+    "plataforma_principal": "shopee",
+    "url_base": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F239155070%2F23316808233",
+    "especificacoes_chave": [
+      "Padrão brasileiro 4x4",
+      "6 gangues (seis botões)",
+      "Funciona com ou sem fio neutro",
+      "Conexão Wi-Fi",
+      "Compatível com Alexa e Google Home",
+      "Bivolt 110-240V"
+    ],
+    "avaliacoes": [
+      {
+        "estrelas": 4,
+        "titulo": "Bom, mas exige paciência na instalação",
+        "resumo_dor": "O encaixe na caixinha 4x4 brasileira pode ser um pouco justo dependendo da quantidade de fios.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 3,
+        "titulo": "Atenção ao capacitor sem neutro",
+        "resumo_dor": "Se usar sem o fio neutro, é obrigatório instalar o capacitor na L1 para evitar que a lâmpada fique piscando.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 4,
+        "titulo": "Configuração do aplicativo Tuya",
+        "resumo_dor": "O pareamento Wi-Fi exige rede de 2.4GHz e pode falhar se o roteador misturar as frequências 2.4G e 5G.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 2,
+        "titulo": "Manual muito resumido",
+        "resumo_dor": "O manual que acompanha o produto não explica detalhadamente o esquema de ligação para quem não tem experiência elétrica.",
+        "compra_verificada": true
+      }
+    ]
+  },
+  "alternativa_recomendada": null
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "adaptador-tomada-inteligente-conexo-wifi-e-usb-c-bivolt",
+  "nicho": "Casa Inteligente e Automação",
+  "palavra_chave_seo": "adaptador tomada inteligente wifi usb-c vale a pena",
+  "produto_principal": {
+    "id": "SHP-58201141803",
+    "nome": "ADAPTADOR TOMADA INTELIGENTE Conexão Wifi E Usb-c Bivolt",
+    "marca": "BuddyShopping",
+    "categoria": "Electric Sockets & Extension Cords",
+    "plataforma_principal": "shopee",
+    "url_base": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1655406395%2F58201141803",
+    "especificacoes_chave": [
+      "Conexão Wireless 2.4GHz",
+      "Padrão NBR 14136 3 pinos",
+      "2 Portas USB e 1 Porta Tipo-C",
+      "Bivolt 110-240V",
+      "Corrente Máxima 10A",
+      "Potência Máxima 2400W"
+    ],
+    "avaliacoes": [
+      {
+        "estrelas": 3,
+        "titulo": "Funciona, mas exige rede 2.4GHz",
+        "resumo_dor": "Dificuldade inicial na configuração com o roteador porque o aparelho não conecta em redes Wi-Fi de 5GHz.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 4,
+        "titulo": "Boas portas USB, mas tamanho grande",
+        "resumo_dor": "O corpo do adaptador é volumoso e pode bloquear a tomada adjacente na parede se as caixas forem muito próximas.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 3,
+        "titulo": "Limite de corrente para eletrodomésticos pesados",
+        "resumo_dor": "O limite de 10A e 2400W impede o uso seguro em equipamentos de aquecimento muito potentes, como micro-ondas ou secadores de cabelo.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 4,
+        "titulo": "App de controle",
+        "resumo_dor": "O aplicativo de pareamento exige permissões excessivas no celular e o manual impresso é pouco detalhado para leigos.",
+        "compra_verificada": true
+      }
+    ]
+  },
+  "alternativa_recomendada": null
+}

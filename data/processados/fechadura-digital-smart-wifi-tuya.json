@@ -1,0 +1,62 @@
+{
+  "slug": "fechadura-digital-smart-wifi-tuya",
+  "nicho": "Casa Inteligente e Automação",
+  "palavra_chave_seo": "fechadura digital wifi vale a pena",
+  "produto_principal": {
+    "id": "prod-001",
+    "nome": "Fechadura Digital Smart Wi-Fi Tuya",
+    "marca": "Intelbras / Ekaza",
+    "categoria": "Casa Inteligente",
+    "plataforma_principal": "amazon",
+    "url_base": "https://www.amazon.com.br/dp/EXEMPLO",
+    "especificacoes_chave": [
+      "Wi-Fi 2.4 GHz",
+      "Biometria",
+      "Senha",
+      "Tag RFID",
+      "4 pilhas AA"
+    ],
+    "avaliacoes": [
+      {
+        "estrelas": 1,
+        "titulo": "Consumo de bateria alto",
+        "resumo_dor": "As pilhas descarregaram muito rápido devido ao uso constante do Wi-Fi integrado.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 2,
+        "titulo": "Problema de incompatibilidade",
+        "resumo_dor": "O tamanho do dispositivo é incompatível com folhas de porta mais estreitas.",
+        "compra_verificada": true
+      },
+      {
+        "estrelas": 3,
+        "titulo": "Atraso nas notificações",
+        "resumo_dor": "O aplicativo móvel apresenta lentidão ao enviar alertas quando o usuário está ausente.",
+        "compra_verificada": true
+      }
+    ]
+  },
+  "alternativa_recomendada": {
+    "id": "alt-001",
+    "nome": "Fechadura Zigbee com Hub Dedicado",
+    "marca": "Genérica / Compatível",
+    "categoria": "Casa Inteligente",
+    "plataforma_principal": "shopee",
+    "url_base": "https://s.shopee.com.br/9fNLcbHsI5",
+    "especificacoes_chave": [
+      "Protocolo Zigbee",
+      "Necessita Hub",
+      "Biometria",
+      "Maior autonomia de bateria"
+    ],
+    "avaliacoes": [
+      {
+        "estrelas": 5,
+        "titulo": "Excelente autonomia",
+        "resumo_dor": "O protocolo Zigbee consome muito menos bateria em comparação ao Wi-Fi direto.",
+        "compra_verificada": true
+      }
+    ]
+  }
+}
