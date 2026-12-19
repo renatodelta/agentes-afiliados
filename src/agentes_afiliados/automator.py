@@ -1,0 +1,127 @@
+"""Orquestrador de automação: importação, fila em lote, busca Shopee e exportação."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+from dataclasses import dataclass
+from pathlib import Path
+
+from .agents.importador import importar_csv_para_fila, importar_texto_para_lote
+from .config import Settings, get_settings
+from .exporter import exportar_para_blog
+from .llm_client import LLMClient
+from .pipeline import run_pipeline
+from .shopee_api import ShopeeAffiliateClient
+
+
+@dataclass(frozen=True)
+class ResumoFila:
+    """Resultado do processamento em lote da fila."""
+
+    total: int
+    aprovados: int
+    reprovados: int
+    arquivos_blog: list[Path]
+
+
+def processar_fila(
+    mock: bool = False,
+    settings: Settings | None = None,
+) -> ResumoFila:
+    """Processa todos os JSONs em `data/fila/`, exporta aprovados e move processados."""
+    cfg = settings or get_settings()
+    cfg.queue_dir.mkdir(parents=True, exist_ok=True)
+    cfg.processed_dir.mkdir(parents=True, exist_ok=True)
+    rejeitados_dir = cfg.queue_dir.parent / "rejeitados"
+    rejeitados_dir.mkdir(parents=True, exist_ok=True)
+
+    arquivos = sorted(cfg.queue_dir.glob("*.json"))
+    aprovados = 0
+    reprovados = 0
+    arquivos_blog: list[Path] = []
+
+    for arq in arquivos:
+        out_dir, revisao = run_pipeline(input_path=arq, mock=mock, settings=cfg)
+        if revisao.aprovado:
+            aprovados += 1
+            artigo_blog, _ = exportar_para_blog(out_dir, settings=cfg)
+            arquivos_blog.append(artigo_blog)
+            shutil.move(str(arq), str(cfg.processed_dir / arq.name))
+        else:
+            reprovados += 1
+            shutil.move(str(arq), str(rejeitados_dir / arq.name))
+
+    return ResumoFila(
+        total=len(arquivos),
+        aprovados=aprovados,
+        reprovados=reprovados,
+        arquivos_blog=arquivos_blog,
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Automação em lote do pipeline Agentes Afiliados."
+    )
+    sub = parser.add_subparsers(dest="comando", required=True)
+
+    p_imp_txt = sub.add_parser("importar-texto", help="Converte arquivo .txt bruto em JSON na fila.")
+    p_imp_txt.add_argument("--arquivo", type=Path, required=True, help="Caminho do .txt bruto.")
+    p_imp_txt.add_argument("--nicho", default="Casa Inteligente e Automação")
+    p_imp_txt.add_argument("--mock", action="store_true")
+
+    p_imp_csv = sub.add_parser("importar-csv", help="Converte CSV de produtos em JSONs na fila.")
+    p_imp_csv.add_argument("--arquivo", type=Path, required=True, help="Caminho do CSV.")
+    p_imp_csv.add_argument("--mock", action="store_true")
+
+    p_fila = sub.add_parser("rodar-fila", help="Processa todos os JSONs em data/fila/.")
+    p_fila.add_argument("--mock", action="store_true")
+
+    p_shopee = sub.add_parser("shopee-buscar", help="Busca produtos na Shopee Affiliate Open API.")
+    p_shopee.add_argument("--termo", required=True, help="Palavra-chave de busca.")
+    p_shopee.add_argument("--limite", type=int, default=5)
+
+    args = parser.parse_args()
+    cfg = get_settings()
+
+    if args.comando == "importar-texto":
+        texto = args.arquivo.read_text(encoding="utf-8")
+        llm = LLMClient(cfg, mock=args.mock)
+        lote = importar_texto_para_lote(texto, llm=llm, settings=cfg, nicho_padrao=args.nicho)
+        cfg.queue_dir.mkdir(parents=True, exist_ok=True)
+        destino = cfg.queue_dir / f"{lote.slug}.json"
+        destino.write_text(
+            json.dumps(lote.model_dump(mode="json"), ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        print(f"Importado para a fila: {destino}")
+
+    elif args.comando == "importar-csv":
+        llm = LLMClient(cfg, mock=args.mock)
+        gerados = importar_csv_para_fila(args.arquivo, llm=llm, settings=cfg)
+        print(f"{len(gerados)} produto(s) importado(s) para {cfg.queue_dir}")
+
+    elif args.comando == "rodar-fila":
+        resumo = processar_fila(mock=args.mock, settings=cfg)
+        print(
+            f"Fila concluída: {resumo.total} total | "
+            f"{resumo.aprovados} aprovado(s) | {resumo.reprovados} reprovado(s)."
+        )
+        for path in resumo.arquivos_blog:
+            print(f" - Exportado para blog: {path}")
+
+    elif args.comando == "shopee-buscar":
+        client = ShopeeAffiliateClient(cfg)
+        ofertas = client.search_products(args.termo, limit=args.limite)
+        for item in ofertas:
+            print(
+                f"[{item.item_id}] {item.nome} | Nota {item.avaliacao_media:.1f} | "
+                f"Vendas {item.vendas} | Comissão {item.comissao_pct:.1f}% | "
+                f"Link afiliado: {item.url_afiliado}"
+            )
+
+
+if __name__ == "__main__":
+    main()

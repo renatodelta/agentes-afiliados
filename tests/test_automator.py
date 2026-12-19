@@ -1,0 +1,59 @@
+"""Testes da automação: importador CSV/texto, Shopee Open API, exportador e fila em lote."""
+
+from __future__ import annotations
+
+import hashlib
+from pathlib import Path
+
+from agentes_afiliados.agents.importador import importar_csv_para_fila
+from agentes_afiliados.automator import processar_fila
+from agentes_afiliados.config import Settings
+from agentes_afiliados.llm_client import LLMClient
+from agentes_afiliados.shopee_api import ShopeeAffiliateClient
+
+
+def test_shopee_signature_format() -> None:
+    cfg = Settings(shopee_app_id="123456", shopee_app_secret="segredo")
+    client = ShopeeAffiliateClient(cfg)
+    payload = '{"query":"{ping}"}'
+    ts = 1700000000
+    expected = hashlib.sha256(f"123456{ts}{payload}segredo".encode("utf-8")).hexdigest()
+    assert client.build_signature(payload, ts) == expected
+
+
+def test_importar_csv_e_processar_fila_mock(tmp_path: Path) -> None:
+    csv_file = tmp_path / "produtos.csv"
+    csv_file.write_text(
+        "nome,marca,nicho,palavra_chave_seo,url,especificacoes,avaliacoes_brutas,alternativa_nome,alternativa_url\n"
+        '"Tomada Smart Wi-Fi 16A","Ekaza","Casa Inteligente","tomada smart 16a vale a pena",'
+        '"https://www.amazon.com.br/dp/B099","Wi-Fi 2.4 GHz; Medidor de energia",'
+        '"2 estrelas: esquenta acima de 10A continuos.","Tomada Zigbee 20A","https://s.shopee.com.br/9fNLcbHsI5"\n',
+        encoding="utf-8",
+    )
+
+    cfg = Settings(
+        amazon_affiliate_tag="calculadora02-20",
+        shopee_affiliate_params="utm_source=an_18347360325&utm_medium=affiliates",
+        output_dir=tmp_path / "output",
+        queue_dir=tmp_path / "fila",
+        processed_dir=tmp_path / "processados",
+        blog_export_dir=tmp_path / "output" / "blog",
+    )
+
+    llm = LLMClient(cfg, mock=True)
+    gerados = importar_csv_para_fila(csv_file, llm=llm, settings=cfg)
+    assert len(gerados) == 1
+    assert gerados[0].exists()
+
+    resumo = processar_fila(mock=True, settings=cfg)
+    assert resumo.total == 1
+    assert resumo.aprovados == 1
+    assert resumo.reprovados == 0
+    assert len(resumo.arquivos_blog) == 1
+
+    blog_md = resumo.arquivos_blog[0].read_text(encoding="utf-8")
+    assert blog_md.startswith("---\n")
+    assert "affiliate_disclosure: true" in blog_md
+    assert "tag=calculadora02-20" in blog_md
+    assert not list(cfg.queue_dir.glob("*.json"))
+    assert len(list(cfg.processed_dir.glob("*.json"))) == 1

@@ -31,3 +31,18 @@ $env:PYTHONPATH="src"; python -m agentes_afiliados.pipeline --input data/exemplo
 ```powershell
 pytest
 ```
+
+## Automação em Lote (Importação + Fila + Exportação para Blog)
+1. Importar produtos de um CSV (use [data/modelos/produtos_modelo.csv](data/modelos/produtos_modelo.csv) como modelo) ou de um `.txt` bruto para `data/fila/`:
+```powershell
+$env:PYTHONPATH="src"; python -m agentes_afiliados.automator importar-csv --arquivo data/modelos/produtos_modelo.csv
+$env:PYTHONPATH="src"; python -m agentes_afiliados.automator importar-texto --arquivo meu_produto.txt
+```
+2. Rodar toda a fila automaticamente (gera artigos + roteiros, exporta aprovados com frontmatter YAML para `output/blog/` e move os processados para `data/processados/`):
+```powershell
+$env:PYTHONPATH="src"; python -m agentes_afiliados.automator rodar-fila
+```
+3. Buscar ofertas e gerar links curtos pela Shopee Affiliate Open API (requer `SHOPEE_APP_ID` e `SHOPEE_APP_SECRET` no `.env`):
+```powershell
+$env:PYTHONPATH="src"; python -m agentes_afiliados.automator shopee-buscar --termo "fechadura digital" --limite 5
+```

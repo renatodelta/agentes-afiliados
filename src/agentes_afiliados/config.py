@@ -21,7 +21,12 @@ class Settings:
     shopee_affiliate_params: str = os.getenv(
         "SHOPEE_AFFILIATE_PARAMS", "utm_source=blog&utm_medium=afiliado"
     )
+    shopee_app_id: str = os.getenv("SHOPEE_APP_ID", "")
+    shopee_app_secret: str = os.getenv("SHOPEE_APP_SECRET", "")
     output_dir: Path = BASE_DIR / "output"
+    queue_dir: Path = BASE_DIR / "data" / "fila"
+    processed_dir: Path = BASE_DIR / "data" / "processados"
+    blog_export_dir: Path = BASE_DIR / "output" / "blog"
 
 
 def get_settings() -> Settings:
@@ -33,5 +38,10 @@ def get_settings() -> Settings:
         shopee_affiliate_params=os.getenv(
             "SHOPEE_AFFILIATE_PARAMS", "utm_source=blog&utm_medium=afiliado"
         ),
+        shopee_app_id=os.getenv("SHOPEE_APP_ID", ""),
+        shopee_app_secret=os.getenv("SHOPEE_APP_SECRET", ""),
         output_dir=BASE_DIR / "output",
+        queue_dir=BASE_DIR / "data" / "fila",
+        processed_dir=BASE_DIR / "data" / "processados",
+        blog_export_dir=BASE_DIR / "output" / "blog",
     )
