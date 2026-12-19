@@ -16,7 +16,7 @@ class Settings:
     """Configurações de execução do pipeline e regras de afiliados."""
 
     gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
-    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     amazon_affiliate_tag: str = os.getenv("AMAZON_AFFILIATE_TAG", "seu-id-20")
     shopee_affiliate_params: str = os.getenv(
         "SHOPEE_AFFILIATE_PARAMS", "utm_source=blog&utm_medium=afiliado"
@@ -28,7 +28,7 @@ def get_settings() -> Settings:
     """Retorna uma instância atualizada das configurações."""
     return Settings(
         gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
-        gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+        gemini_model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         amazon_affiliate_tag=os.getenv("AMAZON_AFFILIATE_TAG", "seu-id-20"),
         shopee_affiliate_params=os.getenv(
             "SHOPEE_AFFILIATE_PARAMS", "utm_source=blog&utm_medium=afiliado"
