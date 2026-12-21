@@ -6,22 +6,99 @@ export function getStaticPaths() {
   const posts = getAllPosts();
   return posts.map((post) => ({
     params: { slug: post.slug },
-    props: { post },
+    props: { post, allPosts: posts },
   }));
 }
 
-const { post } = Astro.props;
+const { post, allPosts } = Astro.props;
+const relatedPosts = allPosts
+  .filter((item) => item.slug !== post.slug)
+  .slice(0, 3);
+
+const canonicalPath = `/guias/${post.slug}`;
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: post.title,
+  description: post.keyword || post.excerpt,
+  inLanguage: "pt-BR",
+  mainEntityOfPage: `https://raioxdacompra.online${canonicalPath}`,
+  ...(post.dateIso ? { datePublished: post.dateIso, dateModified: post.dateIso } : {}),
+  author: {
+    "@type": "Organization",
+    name: "Raio-X da Compra",
+    url: "https://raioxdacompra.online/",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Raio-X da Compra",
+    url: "https://raioxdacompra.online/",
+  },
+};
 ---
 
-<BaseLayout title={post.title} description={post.keyword || post.title}>
-  <nav class="breadcrumb" aria-label="Navegação">
-    <a href="/">Início</a>
-    <span>/</span>
-    <span>{post.nicho}</span>
-  </nav>
+<BaseLayout
+  title={post.title}
+  description={post.keyword || post.excerpt}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  schemaJson={articleSchema}
+>
+  <section class="article-hero-band">
+    <div class="container-narrow">
+      <nav class="breadcrumb" aria-label="Navegação">
+        <a href="/">Início</a>
+        <span>/</span>
+        <span>{post.nicho}</span>
+        <span>/</span>
+        <span class="breadcrumb-current">{post.title}</span>
+      </nav>
 
-  <article class="prose">
-    <span class="badge">{post.nicho}</span>
-    <div set:html={post.html} />
-  </article>
+      <div class="article-meta">
+        <span class="badge">{post.nicho}</span>
+        <span class="meta-sep">•</span>
+        <span>{post.readingMinutes} min de leitura</span>
+        {post.date && (
+          <>
+            <span class="meta-sep">•</span>
+            <span>Atualizado em {post.date}</span>
+          </>
+        )}
+      </div>
+
+      <h1 class="article-title">{post.title}</h1>
+    </div>
+  </section>
+
+  <div class="article-main">
+    <div class="container-narrow">
+      <article class="prose">
+        <div set:html={post.html} />
+      </article>
+
+      {relatedPosts.length > 0 && (
+        <section class="related-section" aria-label="Outros guias">
+          <h2 class="section-heading">Outros Raio-X que podem evitar dor de cabeça</h2>
+          <div class="card-grid">
+            {relatedPosts.map((item) => (
+              <a href={`/guias/${item.slug}`} class="card">
+                <div>
+                  <div class="card-meta-top">
+                    <span class="badge">{item.nicho}</span>
+                    <span class="reading-time">{item.readingMinutes} min</span>
+                  </div>
+                  <h2>{item.title}</h2>
+                  <p class="card-excerpt">{item.excerpt}</p>
+                </div>
+                <div class="card-footer">
+                  <span>{item.date || "Recente"}</span>
+                  <span class="card-cta">Ver Raio-X →</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </div>
 </BaseLayout>

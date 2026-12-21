@@ -3,45 +3,227 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { getAllPosts } from "../lib/posts.mjs";
 
 const posts = getAllPosts();
+const nichos = Array.from(new Set(posts.map((p) => p.nicho).filter(Boolean)));
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Raio-X da Compra",
+  url: "https://raioxdacompra.online/",
+  inLanguage: "pt-BR",
+  description:
+    "Análises reais baseadas em reclamações de 1 a 4 estrelas para evitar arrependimentos na compra.",
+};
 ---
 
-<BaseLayout title="Guias Anti-Arrependimento | Análises Reais Shopee">
-  <section class="hero">
-    <span class="hero-kicker">Compra Consciente · Casa Inteligente</span>
-    <h1>Descubra os pontos críticos antes de fechar o carrinho</h1>
-    <p>
-      Analisamos dúvidas reais de instalação, compatibilidade elétrica e limitações
-      de uso para você escolher o produto certo na Shopee sem dor de cabeça.
-    </p>
+<BaseLayout
+  title="Raio-X da Compra | Análises Reais Antes do Carrinho"
+  description="Descubra defeitos ocultos, dúvidas de compatibilidade elétrica e as melhores alternativas antes de comprar na Shopee e Amazon."
+  canonicalPath="/"
+  schemaJson={websiteSchema}
+>
+  <section class="hero-band">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          Scanner de Avaliações · 1 a 4 Estrelas
+        </span>
+        <h1>
+          O que os anúncios bonitos <span class="highlight">escondem</span> antes de você fechar o carrinho
+        </h1>
+        <p class="hero-lead">
+          Passamos um raio-x nas reclamações reais de compradores para separar
+          <strong>defeito crônico</strong> de <strong>erro de uso</strong> — e indicamos a alternativa certa quando um produto não vale a pena.
+        </p>
+        <div class="hero-actions">
+          <a href="#guias" class="btn-primary">Ver últimos Raio-X →</a>
+          <a href="#metodologia" class="btn-secondary">Como auditamos</a>
+        </div>
+      </div>
+
+      <div class="hero-preview-card" aria-label="Exemplo de diagnóstico Raio-X">
+        <div class="preview-header">
+          <span class="preview-label">Diagnóstico Anti-Arrependimento</span>
+          <span class="preview-status">1–4★ Auditadas</span>
+        </div>
+        <div class="preview-rows">
+          <div class="preview-row preview-row-warn">
+            <div>
+              <span class="preview-row-title">Incompatibilidade Wi-Fi 5GHz</span>
+              <span class="preview-row-sub">Erro comum no pareamento inicial — fácil de contornar</span>
+            </div>
+            <span class="preview-tag preview-tag-warn">Erro de uso</span>
+          </div>
+          <div class="preview-row">
+            <div>
+              <span class="preview-row-title">Limite real de corrente (10A / 2400W)</span>
+              <span class="preview-row-sub">Não indicado para secador, forno ou micro-ondas</span>
+            </div>
+            <span class="preview-tag">Restrição real</span>
+          </div>
+          <div class="preview-row">
+            <div>
+              <span class="preview-row-title">Alternativa B recomendada</span>
+              <span class="preview-row-sub">Modelo Slim dual-band quando o espaço na tomada importa</span>
+            </div>
+            <span class="preview-tag">Solução</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <h2 class="section-heading">Últimos guias publicados ({posts.length})</h2>
+  <section class="floating-strip-wrap" aria-label="Diferenciais do Raio-X">
+    <div class="container floating-strip">
+      <div class="strip-card">
+        <div class="strip-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+        </div>
+        <h2>Foco em 1 a 4★</h2>
+        <p>Ignoramos elogios genéricos e vamos direto onde o produto falha.</p>
+      </div>
 
-  {
-    posts.length === 0 ? (
-      <div class="card">
-        <h2>Primeiros guias em processamento</h2>
-        <p class="card-excerpt">
-          Assim que o pipeline publicar o primeiro artigo em{" "}
-          <code>output/blog/</code>, ele aparecerá automaticamente aqui.
+      <div class="strip-card">
+        <div class="strip-icon strip-icon-orange" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+        </div>
+        <h2>Energia &amp; Rede</h2>
+        <p>Voltagem, amperagem e compatibilidade Wi-Fi checadas na prática.</p>
+      </div>
+
+      <div class="strip-card">
+        <div class="strip-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+          </svg>
+        </div>
+        <h2>Alternativa B</h2>
+        <p>Quando o Produto A tem falha crônica, indicamos quem resolve.</p>
+      </div>
+
+      <div class="strip-card">
+        <div class="strip-icon strip-icon-orange" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+        </div>
+        <h2>Zero Jabá</h2>
+        <p>Veredito direto para quem serve — e para quem não serve.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="guias" class="guides-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="section-eyebrow">Biblioteca de Decisão</span>
+          <h2 class="section-heading">Últimos Raio-X publicados</h2>
+        </div>
+        <span class="section-count">
+          {posts.length} {posts.length === 1 ? "guia publicado" : "guias publicados"}
+        </span>
+      </div>
+
+      {nichos.length > 1 && (
+        <div class="filter-pills" role="group" aria-label="Filtrar por categoria">
+          <button type="button" class="filter-pill is-active" data-filter="all">
+            Todos
+          </button>
+          {nichos.map((nicho) => (
+            <button type="button" class="filter-pill" data-filter={nicho}>
+              {nicho}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {posts.length === 0 ? (
+        <div class="card">
+          <h2>Primeiros guias em processamento</h2>
+          <p class="card-excerpt">
+            Assim que o pipeline publicar o primeiro artigo em <code>output/blog/</code>, ele aparecerá automaticamente aqui.
+          </p>
+        </div>
+      ) : (
+        <div class="card-grid" id="guides-grid">
+          {posts.map((post) => (
+            <a href={`/guias/${post.slug}`} class="card" data-nicho={post.nicho}>
+              <div>
+                <div class="card-meta-top">
+                  <span class="badge">{post.nicho}</span>
+                  <span class="reading-time">{post.readingMinutes} min de leitura</span>
+                </div>
+                <h2>{post.title}</h2>
+                <p class="card-excerpt">{post.excerpt}</p>
+              </div>
+              <div class="card-footer">
+                <span>{post.date || "Recente"}</span>
+                <span class="card-cta">Ver Raio-X →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section id="metodologia" class="dark-band">
+    <div class="container">
+      <div class="dark-band-header">
+        <span class="dark-eyebrow">Metodologia Raio-X</span>
+        <h2>Como transformamos reclamações em compra segura</h2>
+        <p>
+          Em vez de repetir a ficha técnica do fabricante, cruzamos padrões reais de pós-venda antes de recomendar qualquer link.
         </p>
       </div>
-    ) : (
-      <div class="card-grid">
-        {posts.map((post) => (
-          <a href={`/guias/${post.slug}`} class="card">
-            <div>
-              <span class="badge">{post.nicho}</span>
-              <h2>{post.title}</h2>
-              <p class="card-excerpt">{post.excerpt}</p>
-            </div>
-            <div class="card-footer">
-              <span>{post.date || "Recente"}</span>
-              <span class="card-cta">Ler análise →</span>
-            </div>
-          </a>
-        ))}
+
+      <div class="dark-cards-grid">
+        <div class="dark-glass-card">
+          <span class="dark-step-num">01</span>
+          <h3>Mineração de Dores (1–4★)</h3>
+          <p>
+            Filtramos avaliações críticas de compradores reais para mapear defeitos recorrentes, ruído, durabilidade e limites ocultos.
+          </p>
+        </div>
+
+        <div class="dark-glass-card">
+          <span class="dark-step-num">02</span>
+          <h3>Defeito Real vs. Erro de Uso</h3>
+          <p>
+            Separamos o que é falha de fabricação do que é apenas falta de configuração (como rede 2.4GHz ou tomada subdimensionada).
+          </p>
+        </div>
+
+        <div class="dark-glass-card">
+          <span class="dark-step-num">03</span>
+          <h3>Veredito &amp; Alternativa B</h3>
+          <p>
+            Você sai sabendo exatamente para quem o produto serve, para quem não serve e qual alternativa escolher se precisar de mais folga.
+          </p>
+        </div>
       </div>
-    )
-  }
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-pill");
+    const cards = document.querySelectorAll<HTMLElement>("#guides-grid .card");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter || "all";
+        buttons.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        cards.forEach((card) => {
+          const match = filter === "all" || card.dataset.nicho === filter;
+          card.style.display = match ? "flex" : "none";
+        });
+      });
+    });
+  </script>
 </BaseLayout>
