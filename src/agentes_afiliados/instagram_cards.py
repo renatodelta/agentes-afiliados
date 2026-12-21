@@ -49,7 +49,7 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
 
 def parse_instagram_markdown(md_text: str) -> InstagramMarkdownData:
     """Extrai título, slides e legenda de `03_instagram.md` ou `<slug>_instagram.md`."""
-    titulo = "Guia Anti-Arrependimento"
+    titulo = "Raio-X da Compra"
     m_title = re.search(r"^#\s+Post Instagram\s+—\s+(.+)$", md_text, re.MULTILINE)
     if m_title:
         titulo = m_title.group(1).strip()
