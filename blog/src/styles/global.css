@@ -889,6 +889,37 @@ article.prose p:last-child a[rel*="sponsored"]:hover {
   line-height: 1.55;
 }
 
+.footer-links-bar {
+  margin-top: 1.75rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.footer-links a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.86rem;
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: #fb923c;
+}
+
+.footer-sep {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.85rem;
+}
+
 @media (max-width: 900px) {
   .hero-grid {
     grid-template-columns: 1fr;

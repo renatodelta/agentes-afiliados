@@ -13,6 +13,24 @@ export async function GET() {
       changefreq: "daily",
       priority: "1.0",
     },
+    {
+      loc: `${SITE_URL}/sobre`,
+      lastmod: today,
+      changefreq: "monthly",
+      priority: "0.5",
+    },
+    {
+      loc: `${SITE_URL}/contato`,
+      lastmod: today,
+      changefreq: "monthly",
+      priority: "0.5",
+    },
+    {
+      loc: `${SITE_URL}/privacidade`,
+      lastmod: today,
+      changefreq: "monthly",
+      priority: "0.4",
+    },
     ...posts.map((post) => ({
       loc: `${SITE_URL}/guias/${post.slug}`,
       lastmod: post.dateIso || today,
