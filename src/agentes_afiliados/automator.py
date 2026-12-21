@@ -30,6 +30,70 @@ class ResumoFila:
     arquivos_blog: list[Path]
 
 
+_TIPOS_PRODUTO: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("cortina", ("cortina", "persiana")),
+    ("fechadura", ("fechadura",)),
+    ("camera", ("camera", "webcam")),
+    ("sensor", ("sensor", "presenca", "movimento")),
+    ("lampada", ("lampada", "fita-led", "luminaria")),
+    ("tomada", ("tomada", "plug")),
+    ("interruptor", ("interruptor", "sonoff")),
+    ("aspirador", ("aspirador", "robo")),
+    ("controle", ("controle", "infravermelho", "ir")),
+    ("campainha", ("campainha", "porteiro")),
+)
+
+
+def _inferir_tipo_produto(nome_ou_slug: str) -> str:
+    """Agrupa um slug/título em uma família de produto para evitar repetições seguidas."""
+    slug = nome_ou_slug.lower()
+    for tipo, palavras in _TIPOS_PRODUTO:
+        if any(palavra in slug for palavra in palavras):
+            return tipo
+    partes = [p for p in slug.split("-") if len(p) >= 3]
+    return partes[0] if partes else slug
+
+
+def _tipos_recentes_publicados(settings: Settings, janela: int = 2) -> list[str]:
+    """Retorna os tipos dos últimos guias publicados no blog (mais recente primeiro)."""
+    if not settings.blog_export_dir.exists():
+        return []
+    artigos = [
+        p
+        for p in settings.blog_export_dir.glob("*.md")
+        if not p.stem.endswith(("_roteiro", "_instagram"))
+    ]
+    artigos.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    return [_inferir_tipo_produto(p.stem) for p in artigos[:janela]]
+
+
+def _selecionar_arquivos_diversos(
+    arquivos: list[Path],
+    tipos_recentes: list[str],
+    limite: int | None,
+) -> list[Path]:
+    """Seleciona até `limite` itens evitando repetir o tipo dos últimos guias publicados."""
+    if limite is None or limite <= 0:
+        return arquivos
+    restantes = list(arquivos)
+    selecionados: list[Path] = []
+    recentes = list(tipos_recentes)
+
+    while restantes and len(selecionados) < limite:
+        escolhido_idx = 0
+        for idx, arq in enumerate(restantes):
+            tipo = _inferir_tipo_produto(arq.stem)
+            if tipo not in recentes:
+                escolhido_idx = idx
+                break
+        escolhido = restantes.pop(escolhido_idx)
+        selecionados.append(escolhido)
+        recentes.insert(0, _inferir_tipo_produto(escolhido.stem))
+        recentes = recentes[:2]
+
+    return selecionados
+
+
 def processar_fila(
     mock: bool = False,
     settings: Settings | None = None,
@@ -43,8 +107,8 @@ def processar_fila(
     rejeitados_dir.mkdir(parents=True, exist_ok=True)
 
     arquivos = sorted(cfg.queue_dir.glob("*.json"))
-    if limite is not None and limite > 0:
-        arquivos = arquivos[:limite]
+    tipos_recentes = _tipos_recentes_publicados(cfg, janela=2)
+    arquivos = _selecionar_arquivos_diversos(arquivos, tipos_recentes=tipos_recentes, limite=limite)
     aprovados = 0
     reprovados = 0
     arquivos_blog: list[Path] = []

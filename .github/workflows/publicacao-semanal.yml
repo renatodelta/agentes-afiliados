@@ -1,9 +1,9 @@
-name: Publicacao Automatica Shopee (5x/semana)
+name: Publicacao Automatica Shopee (4x/semana)
 
 on:
   schedule:
-    # Segunda a sexta às 08:00 (BRT) = 11:00 UTC (5 publicações por semana)
-    - cron: "0 11 * * 1-5"
+    # Segunda, terça, quinta e sexta às 08:00 (BRT) = 11:00 UTC (4 publicações por semana)
+    - cron: "0 11 * * 1,2,4,5"
   workflow_dispatch:
 
 permissions:

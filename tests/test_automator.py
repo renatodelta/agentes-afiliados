@@ -7,7 +7,7 @@ from pathlib import Path
 
 from agentes_afiliados.agents.coletor import build_affiliate_url
 from agentes_afiliados.agents.importador import importar_csv_para_fila
-from agentes_afiliados.automator import processar_fila
+from agentes_afiliados.automator import _selecionar_arquivos_diversos, processar_fila
 from agentes_afiliados.config import Settings
 from agentes_afiliados.llm_client import LLMClient
 from agentes_afiliados.shopee_api import ShopeeAffiliateClient, ShopeeOferta
@@ -119,3 +119,19 @@ def test_filtrar_feed_shopee_e_an_redir_url(tmp_path: Path) -> None:
     url_final = build_affiliate_url(itens[0].url, "shopee", cfg)
     assert "affiliate_id=18347360325" in url_final
     assert "sub_id=blog" in url_final
+
+
+def test_selecionar_arquivos_diversos_alterna_tipos(tmp_path: Path) -> None:
+    arquivos = [
+        tmp_path / "interruptor-wi-fi-1.json",
+        tmp_path / "interruptor-wi-fi-2.json",
+        tmp_path / "modulo-cortina-zigbee.json",
+        tmp_path / "tomada-inteligente-16a.json",
+    ]
+    selecionados = _selecionar_arquivos_diversos(
+        arquivos, tipos_recentes=["tomada", "interruptor"], limite=2
+    )
+    assert [p.name for p in selecionados] == [
+        "modulo-cortina-zigbee.json",
+        "interruptor-wi-fi-1.json",
+    ]
