@@ -6,6 +6,7 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   ogType?: "website" | "article";
+  ogImage?: string;
   schemaJson?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -17,10 +18,12 @@ const {
   description = "Analisamos avaliações reais de 1 a 4 estrelas antes de você fechar o carrinho. Guias práticos e comparativos honestos na Shopee.",
   canonicalPath = "/",
   ogType = "website",
+  ogImage = "",
   schemaJson,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, SITE_URL).toString();
+const ogImageUrl = ogImage ? new URL(ogImage, SITE_URL).toString() : "";
 const fullTitle = title.includes(BRAND_NAME) ? title : `${title} | ${BRAND_NAME}`;
 ---
 
@@ -40,10 +43,12 @@ const fullTitle = title.includes(BRAND_NAME) ? title : `${title} | ${BRAND_NAME}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
 
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={ogImageUrl ? "summary_large_image" : "summary"} />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -16,13 +16,18 @@ const relatedPosts = allPosts
   .slice(0, 3);
 
 const canonicalPath = `/guias/${post.slug}`;
+const ogImageUrl = post.ogImage
+  ? `https://raioxdacompra.online${post.ogImage}`
+  : "";
+
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: post.title,
-  description: post.keyword || post.excerpt,
+  description: post.metaDescription || post.excerpt,
   inLanguage: "pt-BR",
   mainEntityOfPage: `https://raioxdacompra.online${canonicalPath}`,
+  ...(ogImageUrl ? { image: [ogImageUrl] } : {}),
   ...(post.dateIso ? { datePublished: post.dateIso, dateModified: post.dateIso } : {}),
   author: {
     "@type": "Organization",
@@ -35,14 +40,57 @@ const articleSchema = {
     url: "https://raioxdacompra.online/",
   },
 };
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Início",
+      item: "https://raioxdacompra.online/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: post.nicho,
+      item: "https://raioxdacompra.online/#guias",
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: post.title,
+      item: `https://raioxdacompra.online${canonicalPath}`,
+    },
+  ],
+};
+
+const schemas: Record<string, unknown>[] = [articleSchema, breadcrumbSchema];
+
+if (post.faqItems && post.faqItems.length > 0) {
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: post.faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  });
+}
 ---
 
 <BaseLayout
   title={post.title}
-  description={post.keyword || post.excerpt}
+  description={post.metaDescription || post.excerpt}
   canonicalPath={canonicalPath}
   ogType="article"
-  schemaJson={articleSchema}
+  ogImage={post.ogImage}
+  schemaJson={schemas}
 >
   <section class="article-hero-band">
     <div class="container-narrow">
