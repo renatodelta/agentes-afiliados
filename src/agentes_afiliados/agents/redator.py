@@ -21,7 +21,7 @@ Regras obrigatórias:
 4. NUNCA coloque preços estáticos (ex.: "R$ 199,00") no texto. Use faixas relativas ou diga "confira o preço atualizado".
 5. Sempre inclua os links de afiliado exatamente com as tags HTML:
    <a href="URL" target="_blank" rel="sponsored noopener noreferrer">TEXTO</a>
-6. Estruture o artigo com: Veredito Rápido, Tabela de Dores Reais, Para Quem Serve / Não Serve, Alternativa Recomendada (com critérios técnicos claros) e FAQ respondendo às dúvidas reais sem rodeios.
+6. Estruture o artigo com: Veredito Rápido, Principais Problemas e Como Evitar (tabela comparando Problema Real x Como Resolver ou Evitar), Para Quem Serve / Não Serve, Alternativa Recomendada (com critérios técnicos claros) e FAQ respondendo às dúvidas reais sem rodeios.
 7. Gere também:
    - `roteiro_curto` (30-45s) para Reels/TikTok/Shorts;
    - `post_instagram` com 5 a 7 slides curtos de carrossel + legenda útil que gera salvamentos e cliques no link."""
