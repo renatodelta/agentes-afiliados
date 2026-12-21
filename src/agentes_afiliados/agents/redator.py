@@ -19,9 +19,9 @@ Regras obrigatórias:
 2. Use português natural e corretíssimo: NUNCA copie títulos de anúncio em CAIXA ALTA ou com erros de digitação da loja. Crie um título H1 focado em intenção de busca (ex.: "<Produto>: vale a pena? Pontos críticos e para quem serve").
 3. Responda às dúvidas reais de quem está prestes a comprar (compatibilidade, medidas, instalação, consumo, limitações reais).
 4. NUNCA coloque preços estáticos (ex.: "R$ 199,00") no texto. Use faixas relativas ou diga "confira o preço atualizado".
-5. Sempre inclua os links de afiliado exatamente com as tags HTML:
-   <a href="URL" target="_blank" rel="sponsored noopener noreferrer">TEXTO</a>
-6. Estruture o artigo com: Veredito Rápido, Principais Problemas e Como Evitar (tabela comparando Problema Real x Como Resolver ou Evitar), Para Quem Serve / Não Serve, Alternativa Recomendada (com critérios técnicos claros) e FAQ respondendo às dúvidas reais sem rodeios.
+5. Seja discreto e editorial nos links de afiliado: NUNCA repita o nome da loja (ex.: evite ficar dizendo "na Shopee") e não use chamadas agressivas. No texto, use links sutis com `target="_blank" rel="sponsored noopener noreferrer"`. No final do artigo, inclua uma caixa discreta no formato:
+   `<aside class="article-tools-box"><h3 class="article-tools-title">Opções analisadas neste guia</h3><p class="article-tools-subtitle">...</p><div class="article-tools-grid"><div class="article-tool-card"><div><h4>Nome limpo</h4><p>Resumo curto de uso.</p></div><a href="URL" target="_blank" rel="sponsored noopener noreferrer">Conferir oferta →</a></div></div><p class="article-tools-note">Links de afiliado: podemos receber uma pequena comissão por compras qualificadas, sem custo adicional para você.</p></aside>`
+6. Estruture o artigo com: Veredito Rápido, Principais Problemas e Como Evitar (tabela comparando Problema Real x Como Resolver ou Evitar), Para Quem Serve / Não Serve, Alternativa Recomendada (com critérios técnicos claros), FAQ respondendo às dúvidas reais sem rodeios e a caixa discreta `.article-tools-box` no final.
 7. Gere também:
    - `roteiro_curto` (30-45s) para Reels/TikTok/Shorts;
    - `post_instagram` com 5 a 7 slides curtos de carrossel + legenda útil que gera salvamentos e cliques no link."""
@@ -45,12 +45,20 @@ def _mock_conteudo(entrada: EntradaNormalizada, dossie: DossieAnalise) -> Conteu
     )
 
     bloco_alt = ""
+    card_alt = ""
     if prod_b is not None:
         bloco_alt = (
             f"## Alternativa que resolve os principais gargalos: {prod_b.nome}\n\n"
-            f"{dossie.motivo_alternativa_b}\n\n"
-            f'<a href="{url_b}" target="_blank" rel="sponsored noopener noreferrer">'
-            f"Conferir {prod_b.nome} na {prod_b.plataforma_principal.capitalize()}</a>\n"
+            f"{dossie.motivo_alternativa_b}\n"
+        )
+        card_alt = (
+            f'    <div class="article-tool-card">\n'
+            f"      <div>\n"
+            f"        <h4>{prod_b.nome}</h4>\n"
+            f"        <p>Alternativa indicada para contornar as principais limitações do modelo analisado.</p>\n"
+            f"      </div>\n"
+            f'      <a href="{url_b}" target="_blank" rel="sponsored noopener noreferrer">Conferir oferta →</a>\n'
+            f"    </div>\n"
         )
 
     artigo = f"""# {prod_a.nome}: Vale a pena? Análise das reclamações reais
@@ -58,11 +66,9 @@ def _mock_conteudo(entrada: EntradaNormalizada, dossie: DossieAnalise) -> Conteu
 **Palavra-chave foco:** `{entrada.palavra_chave_seo}`
 
 ## Veredito Rápido
-{dossie.veredito_geral}
+{dossie.veredito_geral} (<a href="{url_a}" target="_blank" rel="sponsored noopener noreferrer">ver especificações do {prod_a.nome}</a>).
 
-<a href="{url_a}" target="_blank" rel="sponsored noopener noreferrer">Ver preço atualizado e especificações do {prod_a.nome}</a>
-
-## Principais reclamações reais (1 a 4 estrelas)
+## Principais Problemas e Como Evitar
 
 | Categoria | Frequência | Origem | Como evitar ou resolver |
 | :--- | :--- | :--- | :--- |
@@ -78,11 +84,22 @@ def _mock_conteudo(entrada: EntradaNormalizada, dossie: DossieAnalise) -> Conteu
 
 {bloco_alt}
 ## Perguntas Frequentes (Dúvidas reais de compradores)
-
 {faq_md}
----
-*Nota de transparência: os links acima são de afiliado. Se você comprar por eles, podemos receber uma comissão sem custo extra para você.*
-"""
+
+<aside class="article-tools-box">
+  <h3 class="article-tools-title">Opções analisadas neste guia</h3>
+  <p class="article-tools-subtitle">Conferir especificações e disponibilidade atualizada ajuda a escolher a versão compatível com o seu uso:</p>
+  <div class="article-tools-grid">
+    <div class="article-tool-card">
+      <div>
+        <h4>{prod_a.nome}</h4>
+        <p>Modelo principal analisado com foco em compatibilidade e uso real.</p>
+      </div>
+      <a href="{url_a}" target="_blank" rel="sponsored noopener noreferrer">Conferir oferta →</a>
+    </div>
+{card_alt}  </div>
+  <p class="article-tools-note">Links de afiliado: podemos receber uma pequena comissão por compras qualificadas, sem custo adicional para você.</p>
+</aside>"""
 
     return ConteudoGerado(
         titulo_seo=f"{prod_a.nome}: os 3 problemas reais antes de comprar",
