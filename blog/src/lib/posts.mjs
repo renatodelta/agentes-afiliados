@@ -74,5 +74,11 @@ export function getAllPosts() {
     };
   });
 
-  return posts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  return posts.sort((a, b) => {
+    const byDate = String(b.dateIso || b.date).localeCompare(
+      String(a.dateIso || a.date)
+    );
+    if (byDate !== 0) return byDate;
+    return String(a.slug).localeCompare(String(b.slug));
+  });
 }
