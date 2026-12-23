@@ -151,8 +151,12 @@ def _render_slide(
     bg_color = (15, 23, 42) if is_dark else (248, 250, 252)
     fg_color = (255, 255, 255) if is_dark else (15, 23, 42)
     muted_color = (226, 232, 240) if is_dark else (71, 85, 105)
-    accent_color = (238, 77, 45)
-    highlight_color = (251, 146, 60) if is_dark else (238, 77, 45)
+    accent_color = (16, 185, 129) if is_solution else (238, 77, 45)
+    highlight_color = (
+        (52, 211, 153)
+        if is_solution
+        else ((251, 146, 60) if is_dark else (238, 77, 45))
+    )
     badge_bg = (30, 41, 59) if is_dark else (255, 242, 238)
 
     if bg_image_path and bg_image_path.exists():
