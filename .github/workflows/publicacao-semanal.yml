@@ -56,12 +56,16 @@ jobs:
           fi
 
       - name: Publicar carrossel automaticamente no Instagram (se Secrets configurados)
-        if: steps.commit_push.outputs.ig_file != '' && secrets.INSTAGRAM_USER_ID != '' && secrets.INSTAGRAM_ACCESS_TOKEN != ''
+        if: steps.commit_push.outputs.ig_file != ''
         env:
           PYTHONPATH: src
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           SITE_BASE_URL: ${{ secrets.SITE_BASE_URL || 'https://raioxdacompra.online' }}
         run: |
-          sleep 45
-          python -m agentes_afiliados.automator publicar-instagram --arquivo "${{ steps.commit_push.outputs.ig_file }}"
+          if [ -n "$INSTAGRAM_USER_ID" ] && [ -n "$INSTAGRAM_ACCESS_TOKEN" ]; then
+            sleep 45
+            python -m agentes_afiliados.automator publicar-instagram --arquivo "${{ steps.commit_push.outputs.ig_file }}"
+          else
+            echo "Secrets do Instagram ainda não configurados; pulando publicação automática no Instagram."
+          fi
