@@ -153,7 +153,13 @@ def _render_slide(
         else "Link seguro e análise completa na bio"
     )
     draw.text((margin_x, CARD_HEIGHT - 100), footer_msg, font=font_footer, fill=muted_color)
-    draw.text((CARD_WIDTH - margin_x - 240, CARD_HEIGHT - 100), "Guias Shopee", font=font_badge, fill=accent_color)
+    draw.text(
+        (CARD_WIDTH - margin_x, CARD_HEIGHT - 100),
+        "@raioxdacompra.online",
+        font=font_badge,
+        fill=accent_color,
+        anchor="ra",
+    )
 
     destino.parent.mkdir(parents=True, exist_ok=True)
     img.save(destino, format="PNG", optimize=True)
