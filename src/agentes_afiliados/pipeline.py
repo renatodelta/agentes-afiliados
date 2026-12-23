@@ -66,13 +66,21 @@ def run_pipeline(
             f"### Slide {i}\n{texto}\n"
             for i, texto in enumerate(conteudo.post_instagram.slides, start=1)
         )
-        hashtags = " ".join(conteudo.post_instagram.hashtags)
+        legenda_limpa = conteudo.post_instagram.legenda.strip()
+        hashtags_norm = [
+            tag if tag.startswith("#") else f"#{tag}"
+            for tag in (t.strip() for t in conteudo.post_instagram.hashtags)
+            if tag
+        ]
+        hashtags_faltantes = [
+            tag for tag in hashtags_norm if tag.lower() not in legenda_limpa.lower()
+        ]
+        bloco_hashtags = f"\n\n{' '.join(hashtags_faltantes)}" if hashtags_faltantes else ""
         (out_dir / "03_instagram.md").write_text(
             (
                 f"# Post Instagram — {conteudo.titulo_seo}\n\n"
                 f"## Carrossel\n\n{slides_md}\n"
-                f"## Legenda\n\n{conteudo.post_instagram.legenda}\n\n"
-                f"{hashtags}\n"
+                f"## Legenda\n\n{legenda_limpa}{bloco_hashtags}\n"
             ),
             encoding="utf-8",
         )

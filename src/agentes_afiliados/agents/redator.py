@@ -24,7 +24,7 @@ Regras obrigatórias:
 6. Estruture o artigo com: Veredito Rápido, Principais Problemas e Como Evitar (tabela comparando Problema Real x Como Resolver ou Evitar), Para Quem Serve / Não Serve, Alternativa Recomendada (com critérios técnicos claros), FAQ respondendo às dúvidas reais sem rodeios e a caixa discreta `.article-tools-box` no final.
 7. Gere também:
    - `roteiro_curto` (30-45s) para Reels/TikTok/Shorts;
-   - `post_instagram` com 5 a 7 slides curtos de carrossel + legenda útil que gera salvamentos e cliques no link."""
+   - `post_instagram` com 5 a 7 slides curtos de carrossel + legenda útil que incentiva comentários (ex.: "Comente QUERO para receber o link no Direct ou acesse na bio: raioxdacompra.online") sem colocar hashtags dentro da `legenda` (coloque as hashtags apenas no campo `hashtags`)."""
 
 
 def _mock_conteudo(entrada: EntradaNormalizada, dossie: DossieAnalise) -> ConteudoGerado:
@@ -127,7 +127,7 @@ def _mock_conteudo(entrada: EntradaNormalizada, dossie: DossieAnalise) -> Conteu
                 f"Antes de fechar o carrinho no {prod_a.nome}, confira o que quem já comprou relatou "
                 f"nas avaliações de 1 a 4 estrelas.\n\n"
                 f"Resumo direto: {dossie.veredito_geral}\n\n"
-                "Salve este post para consultar depois e confira o guia completo + link seguro na bio."
+                "Comente \"QUERO\" para receber o guia e o link seguro no Direct, ou acesse direto na bio (raioxdacompra.online)."
             ),
             hashtags=["#casainteligente", "#reviewreal", "#comprasinteligentes", "#shopee"],
         ),
