@@ -8,7 +8,7 @@ from ..llm_client import LLMClient
 from ..schemas import CategoriaQueixa, DossieAnalise, EntradaNormalizada
 
 SYSTEM_PROMPT = """Você é um analista técnico especialista em Casa Inteligente e e-commerce (Amazon/Shopee).
-Sua tarefa é analisar avaliações de 1 a 4 estrelas de um produto e gerar um dossiê objetivo anti-arrependimento.
+Sua tarefa é analisar avaliações de 1 a 4 estrelas de um produto e gerar um dossiê técnico objetivo de pré-compra.
 Regras obrigatórias:
 1. Nunca copie frases literais das avaliações; sintetize os padrões.
 2. Separe claramente o que é defeito real do produto, limitação de projeto e erro de instalação/uso do comprador.

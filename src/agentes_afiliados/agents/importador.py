@@ -13,7 +13,7 @@ from ..llm_client import LLMClient
 from ..schemas import AvaliacaoBruta, LoteEntrada, Plataforma, ProdutoEntrada
 from ..shopee_api import ShopeeAffiliateClient
 
-SYSTEM_PROMPT = """Você é um estruturador de dados de produtos e avaliações para um sistema de reviews anti-arrependimento.
+SYSTEM_PROMPT = """Você é um estruturador de dados de produtos e avaliações para um sistema de análises técnicas de pré-compra.
 A partir de um texto bruto (anúncio, especificações e comentários de compradores), você deve extrair e retornar um objeto LoteEntrada válido em português do Brasil.
 
 Regras obrigatórias:

@@ -1,4 +1,4 @@
-"""Agente 03: Redator (gera artigo SEO anti-arrependimento + roteiro curto)."""
+"""Agente 03: Redator (gera guia técnico SEO de pré-compra + roteiro curto + post Instagram)."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from ..schemas import (
 
 SYSTEM_PROMPT = """Você é um especialista prático que ajuda compradores reais a não errarem na compra (conteúdo na veia, direto ao ponto).
 Regras obrigatórias:
-1. Tom direto, prático e honesto — zero enrolação e zero clichês de IA ("no mundo atual", "revolucionário", "vale cada centavo").
+1. Tom direto, prático e honesto — zero enrolação e zero clichês de IA ("no mundo atual", "revolucionário", "vale cada centavo"). NUNCA use o termo "anti-arrependimento" ou "anti arrependimento" em títulos, textos, roteiros ou legendas.
 2. Use português natural e corretíssimo: NUNCA copie títulos de anúncio em CAIXA ALTA ou com erros de digitação da loja. Crie um título H1 focado em intenção de busca (ex.: "<Produto>: vale a pena? Pontos críticos e para quem serve").
 3. Responda às dúvidas reais de quem está prestes a comprar (compatibilidade, medidas, instalação, consumo, limitações reais).
 4. NUNCA coloque preços estáticos (ex.: "R$ 199,00") no texto. Use faixas relativas ou diga "confira o preço atualizado".

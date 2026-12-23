@@ -1,6 +1,6 @@
 # Agentes Afiliados (Amazon & Shopee)
 
-Pipeline modular em Python que transforma avaliações reais (1 a 4 estrelas) em **guias anti-arrependimento para SEO** e **roteiros curtos para redes sociais**.
+Pipeline modular em Python que transforma avaliações reais (1 a 4 estrelas) em **guias práticos de pré-compra para SEO** e **roteiros curtos para redes sociais**.
 
 ## Estrutura
 - `src/agentes_afiliados/agents/coletor.py`: normaliza entrada, prioriza notas 1–4 e injeta parâmetros de afiliado.

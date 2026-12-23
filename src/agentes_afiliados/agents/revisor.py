@@ -14,6 +14,8 @@ CLICHES_IA = [
     "vale cada centavo",
     "sem sombra de dúvidas",
     "em suma",
+    "anti-arrependimento",
+    "anti arrependimento",
 ]
 
 PADRAO_PRECO_ESTATICO = re.compile(r"R\$\s*\d+(?:[.,]\d{1,2})?", re.IGNORECASE)

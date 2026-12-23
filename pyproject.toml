@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "agentes-afiliados"
 version = "0.1.0"
-description = "Pipeline de agentes para minerar dores reais de avaliações Amazon/Shopee e gerar guias anti-arrependimento."
+description = "Pipeline de agentes para minerar dores reais de avaliações Amazon/Shopee e gerar guias práticos de pré-compra."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

@@ -10,7 +10,7 @@ Construir um site/blog de conteúdo útil que analisa os **produtos mais vendido
 ## 2. Estratégia & Abordagem
 - **Termômetro de demanda:** Usar os mais vendidos da Amazon e Shopee para validar produtos com alto volume de vendas e muitas avaliações.
 - **Mineração de dores:** Focar nas avaliações de **1, 2, 3 e 4 estrelas** para identificar defeitos crônicos, problemas de compatibilidade, limitações reais e erros comuns de uso.
-- **Conversão dupla (Anti-Arrependimento):**
+- **Conversão dupla (Compra Segura):**
   - Mostrar para quem o Produto A serve e para quem **não** serve.
   - Quando o Produto A tiver um defeito relevante, recomendar logo abaixo a **Alternativa B** que resolve aquele ponto (ambos com link de afiliado).
 - **Diferenciação (SEO):** Incluir dados concretos (frequência das queixas), tabelas comparativas objetivas e, quando possível, micro-ferramentas/calculadoras/quizzes ligados ao nicho.
@@ -46,7 +46,7 @@ Construir um site/blog de conteúdo útil que analisa os **produtos mais vendido
 
 ## 6. Decisões Definidas (MVP)
 - **Nicho Piloto:** Casa Inteligente e Automação (fechaduras digitais, interruptores Wi-Fi/Zigbee, câmeras, sensores, Alexa).
-- **Estratégia de Divulgação:** Blog/Site focado em SEO como motor principal (guias anti-arrependimento, comparativos e FAQ) + roteiros curtos derivados para redes sociais (Reels/TikTok/Shorts).
+- **Estratégia de Divulgação:** Blog/Site focado em SEO como motor principal (guias de compra, comparativos e FAQ) + roteiros curtos derivados para redes sociais (Reels/TikTok/Shorts).
 - **Stack dos Agentes:** Python (pipeline modular com schemas estruturados via Pydantic) gerando saídas em Markdown + JSON (prontas para qualquer gerador estático/blog + roteiros).
 
 ---
